@@ -38,14 +38,33 @@ func (s *Service) CategoryHead() []CategoryHead {
 	return out
 }
 
-// Banners distributionSite 为 2 时取后两条，模拟分类页广告位。
-func (s *Service) Banners(site string) []Banner {
+// Banners 轮播图。distributionSite=2 是分类页广告位，前端不带分类 id，
+// 由 controller 从 Referer 里取，这里按一级分类错开起始图，
+// 否则三个一级分类页的轮播永远长得一样。
+func (s *Service) Banners(site, categoryId string) []Banner {
 	all := s.home.Banners()
-	out := make([]Banner, 0, len(all))
-	for i, b := range all {
-		if site == "2" && i%2 == 0 {
-			continue
+	if len(all) == 0 {
+		return nil
+	}
+	offset := 0
+	if site == "2" && categoryId != "" {
+		topId := categoryId
+		if cat, ok := s.category.ById(topId); ok && cat.Layer == 2 {
+			topId = cat.ParentId
 		}
+		tops := s.category.Top()
+		for i, t := range tops {
+			if t.Id == topId {
+				if step := len(all) / len(tops); step > 0 {
+					offset = i * step
+				}
+				break
+			}
+		}
+	}
+	out := make([]Banner, 0, len(all))
+	for i := range all {
+		b := all[(i+offset)%len(all)]
 		out = append(out, Banner{Id: b.Id, ImgUrl: b.ImgUrl, HrefUrl: b.HrefUrl, Type: b.Type})
 	}
 	return out

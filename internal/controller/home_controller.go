@@ -2,6 +2,8 @@ package controller
 
 import (
 	"net/http"
+	"net/url"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
@@ -50,12 +52,35 @@ func (h *HomeController) banner(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, result.Of("10017", "参数错误", nil))
 		return
 	}
-	list := h.svc.Banners(q.DistributionSite)
+	list := h.svc.Banners(q.DistributionSite, refererCategory(c.Request.Referer()))
 	out := make([]vo.BannerVO, 0, len(list))
 	for _, b := range list {
 		out = append(out, vo.BannerVO{Id: b.Id, ImgUrl: b.ImgUrl, HrefUrl: b.HrefUrl, Type: b.Type})
 	}
 	c.JSON(http.StatusOK, result.OK(out))
+}
+
+// refererCategory 分类页广告位：前端调接口时不带分类 id，
+// 只能从来源页地址里取，形如 /category/1005000 或 /category/sub/1005003。
+func refererCategory(raw string) string {
+	if raw == "" {
+		return ""
+	}
+	u, err := url.Parse(raw)
+	if err != nil {
+		return ""
+	}
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	if len(parts) < 2 || parts[0] != "category" {
+		return ""
+	}
+	last := parts[len(parts)-1]
+	for _, r := range last {
+		if r < '0' || r > '9' {
+			return ""
+		}
+	}
+	return last
 }
 
 func (h *HomeController) newGoods(c *gin.Context) {
