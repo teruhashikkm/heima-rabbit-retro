@@ -1,0 +1,22 @@
+// Package main 小兔鲜后端入口。go run . 即可启动，默认监听 9999。
+package main
+
+import (
+	"flag"
+	"log"
+
+	"vue-rabbit-server/internal/router"
+)
+
+func main() {
+	addr := flag.String("addr", ":9999", "监听地址")
+	webDir := flag.String("web", "./web", "前端构建产物目录")
+	flag.Parse()
+
+	r := router.New(router.Deps{WebDir: *webDir})
+
+	log.Printf("小兔鲜服务已启动: http://localhost%s", *addr)
+	if err := r.Run(*addr); err != nil {
+		log.Fatal(err)
+	}
+}

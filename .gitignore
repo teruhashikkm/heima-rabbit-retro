@@ -1,0 +1,11 @@
+# 作战资料，不进版本管理
+/ref/
+
+# 前端构建产物，由 vue-rabbit 构建后拷入
+/web/
+
+# Go
+*.exe
+*.exe~
+*.test
+*.out
