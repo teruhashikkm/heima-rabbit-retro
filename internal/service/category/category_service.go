@@ -11,6 +11,11 @@ import (
 // ErrNotFound 分类不存在。
 var ErrNotFound = errors.New("分类不存在")
 
+// TreeGoodsLimit 一级分类页每个二级分类只预览 5 个商品。
+// 原接口就是这么给的（2~5 个），分类页一行最多摆 5 张卡片，
+// 不截的话「收纳」那种 60 个商品会把一行撑爆。
+const TreeGoodsLimit = 5
+
 // Service 分类页：一级分类树、二级分类筛选、二级分类分页。
 type Service struct {
 	category *dao.CategoryDao
@@ -32,7 +37,7 @@ func (s *Service) Tree(topId string) (Tree, error) {
 		out.Children = append(out.Children, SubCategory{
 			Id: child.Id, Name: child.Name, Picture: child.Picture,
 			ParentId: top.Id, ParentName: top.Name,
-			Goods: s.items(child.Id, "", 0),
+			Goods: s.items(child.Id, "", TreeGoodsLimit),
 		})
 	}
 	return out, nil
