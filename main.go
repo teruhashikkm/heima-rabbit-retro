@@ -5,6 +5,7 @@ import (
 	"flag"
 	"log"
 
+	"vue-rabbit-server/internal/dao"
 	"vue-rabbit-server/internal/router"
 )
 
@@ -13,7 +14,10 @@ func main() {
 	webDir := flag.String("web", "./web", "前端构建产物目录")
 	flag.Parse()
 
-	r := router.New(router.Deps{WebDir: *webDir})
+	// 内存"数据库"，启动时从 fakedb 拷入初始数据
+	store := dao.NewStore()
+
+	r := router.New(router.Deps{WebDir: *webDir, Store: store})
 
 	log.Printf("小兔鲜服务已启动: http://localhost%s", *addr)
 	if err := r.Run(*addr); err != nil {

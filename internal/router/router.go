@@ -10,17 +10,21 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"vue-rabbit-server/internal/assets"
+	"vue-rabbit-server/internal/dao"
+	"vue-rabbit-server/internal/middleware"
+	"vue-rabbit-server/internal/pkg/resp"
 )
 
 // Deps 路由依赖。
 type Deps struct {
 	WebDir string
+	Store  *dao.Store
 }
 
 // New 组装路由：/api 走业务，其余走前端产物 + SPA fallback。
 func New(d Deps) *gin.Engine {
 	r := gin.New()
-	r.Use(gin.Logger(), gin.Recovery())
+	r.Use(gin.Recovery(), middleware.AccessLog(), middleware.CORS())
 
 	// 图片走二进制内的 embed FS，同源、无外链
 	images := http.StripPrefix("/images/", http.FileServer(http.FS(assets.FS())))
@@ -30,6 +34,7 @@ func New(d Deps) *gin.Engine {
 	api.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"code": "1", "msg": "ok"})
 	})
+	registerRoutes(api, d)
 
 	r.NoRoute(spa(d.WebDir))
 	return r
@@ -46,7 +51,7 @@ func spa(dir string) gin.HandlerFunc {
 			return
 		}
 		if strings.HasPrefix(clean, "/api/") {
-			c.JSON(http.StatusNotFound, gin.H{"code": "17001", "message": "接口不存在", "msg": "接口不存在"})
+			resp.Fail(c, http.StatusNotFound, resp.CodeNotExist, "接口不存在")
 			return
 		}
 		if _, err := os.Stat(index); err != nil {
