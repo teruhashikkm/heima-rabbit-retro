@@ -5,6 +5,7 @@ import (
 
 	"vue-rabbit-server/internal/controller"
 	"vue-rabbit-server/internal/service/category"
+	"vue-rabbit-server/internal/service/goods"
 	"vue-rabbit-server/internal/service/home"
 )
 
@@ -15,4 +16,7 @@ func registerRoutes(api *gin.RouterGroup, d Deps) {
 
 	// 分类
 	controller.NewCategoryController(category.New(d.Store.Category, d.Store.Goods)).Register(api)
+
+	// 商品
+	controller.NewGoodsController(goods.New(d.Store.Goods, d.Store.Category, d.Store.Home)).Register(api)
 }
