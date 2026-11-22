@@ -40,5 +40,29 @@ web/                    前端构建产物（不进 git）
 
 - 3 个一级分类 × 3 个二级分类，共 220 个商品（收纳 60 个用于演示分页）
 - 商品图只有 9 套，按 `crc32(spuId) % 9` 固定分配，构建期一次算好
+- 楼层图 `assets/images/panel/p1..p3.jpg` 是 480×1220 的竖版海报，由
+  `ref/tools/imgtool` 把对应一级分类下三个二级分类的配图竖拼而成
 - 登录账号：`xiaotuxian001 / 123456`，或手机号 `13888888888` + 验证码 `123456`
 - 订单、购物车等运行时数据只在内存，进程重启即清空
+
+## 前端改动
+
+`web/` 是用 `vue-rabbit` 源码构建的，源码侧一共动了 5 处，都是接本地后端必须的：
+
+| 文件 | 改动 | 原因 |
+| --- | --- | --- |
+| `src/utils/http.js` | `baseURL: '/api'` | 指向本地后端，不再连线上接口 |
+| `vite.config.js` | 加 `server.proxy['/api']` | 只影响 `npm run dev`，构建产物同源不需要 |
+| `src/views/Pay/index.vue` | `baseURL = location.origin + '/api/'` | 收银台跟当前站点同源 |
+| `src/views/Layout/components/LayoutNav.vue` | 会员中心 / 我的订单 由 `<a href="javascript:;">` 换成 `<RouterLink>` | 原项目这里就是死链，点不动 |
+| `index.html` | 标题改成「小兔鲜儿」，图标字体改指 `/iconfont.css` | 原来标题是 Vite App，字体从 alicdn 外链加载，离线会掉图标 |
+
+图标字体已落到 `public/iconfont.css`（woff2 是内嵌 data URI，整站零外链）。
+
+重新构建：
+
+```bash
+cd ../vue-rabbit && npm ci && npm run build   # node 16.20.2
+rm -rf ../vue-rabbit-server/web && cp -r dist ../vue-rabbit-server/web
+```
+
