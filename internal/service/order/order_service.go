@@ -2,6 +2,7 @@ package order
 
 import (
 	"errors"
+	"math"
 	"strconv"
 	"time"
 
@@ -57,8 +58,9 @@ func (s *Service) Pre(userId string) (PreOrder, error) {
 		out.Summary.TotalPrice += total
 		out.Summary.TotalPayPrice += total
 	}
+	out.Summary.TotalPrice = round2(out.Summary.TotalPrice)
 	out.Summary.PostFee = 5
-	out.Summary.TotalPayPrice += float64(out.Summary.PostFee)
+	out.Summary.TotalPayPrice = round2(out.Summary.TotalPayPrice + float64(out.Summary.PostFee))
 	return out, nil
 }
 
@@ -108,8 +110,9 @@ func (s *Service) Submit(userId string, addrId string, reqSkus []SkuInput, payTy
 		o.TotalNum += item.Count
 		o.TotalMoney += pay * float64(item.Count)
 	}
+	o.TotalMoney = round2(o.TotalMoney)
 	o.PostFee = 5
-	o.PayMoney = o.TotalMoney + float64(o.PostFee)
+	o.PayMoney = round2(o.TotalMoney + float64(o.PostFee))
 	saved := s.order.Add(o)
 	s.cart.ClearSelected(userId)
 	return toOrder(saved), nil
@@ -220,4 +223,9 @@ func countdown(latest string, state int) int {
 
 func money(v float64) string {
 	return strconv.FormatFloat(v, 'f', 2, 64)
+}
+
+// round2 保留两位小数，避免浮点累加出现 49.019999999999996 这种串。
+func round2(v float64) float64 {
+	return math.Round(v*100) / 100
 }
