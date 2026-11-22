@@ -86,7 +86,12 @@ func (h *OrderController) list(c *gin.Context) {
 	}
 	q.Normalize()
 	p := h.svc.List(middleware.UserId(c), q.State(), q.Page, q.PageSize)
-	out := vo.OrderPageVO{Counts: p.Counts, PageSize: p.PageSize, Pages: p.Pages, Page: p.Page}
+	// Items 必须初始化成空切片：nil 会序列化成 null，
+	// 前端 orderList.value = res.result.items 后取 orderList.length 会抛错，整块渲染不出来。
+	out := vo.OrderPageVO{
+		Counts: p.Counts, PageSize: p.PageSize, Pages: p.Pages, Page: p.Page,
+		Items: make([]vo.OrderVO, 0, len(p.Items)),
+	}
 	for _, o := range p.Items {
 		out.Items = append(out.Items, toOrderVO(o))
 	}
