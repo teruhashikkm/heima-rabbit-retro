@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"vue-rabbit-server/internal/controller"
+	"vue-rabbit-server/internal/service/category"
 	"vue-rabbit-server/internal/service/home"
 )
 
@@ -11,4 +12,7 @@ import (
 func registerRoutes(api *gin.RouterGroup, d Deps) {
 	// 首页
 	controller.NewHomeController(home.New(d.Store.Category, d.Store.Goods, d.Store.Home)).Register(api)
+
+	// 分类
+	controller.NewCategoryController(category.New(d.Store.Category, d.Store.Goods)).Register(api)
 }
