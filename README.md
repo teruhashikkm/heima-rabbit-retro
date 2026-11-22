@@ -47,7 +47,7 @@ web/                    前端构建产物（不进 git）
 
 ## 前端改动
 
-`web/` 是用 `vue-rabbit` 源码构建的，源码侧一共动了 5 处，都是接本地后端必须的：
+`web/` 是用 `vue-rabbit` 源码构建的，源码侧一共动了 6 处，都是接本地后端必须的：
 
 | 文件 | 改动 | 原因 |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ web/                    前端构建产物（不进 git）
 | `vite.config.js` | 加 `server.proxy['/api']` | 只影响 `npm run dev`，构建产物同源不需要 |
 | `src/views/Pay/index.vue` | `baseURL = location.origin + '/api/'` | 收银台跟当前站点同源 |
 | `src/views/Layout/components/LayoutNav.vue` | 会员中心 / 我的订单 由 `<a href="javascript:;">` 换成 `<RouterLink>` | 原项目这里就是死链，点不动 |
+| `src/views/Checkout/index.vue` | 找不到默认地址时退回第一条 | 原来拿到 undefined 会让 `curAddress.id` 报错，整页白掉 |
 | `index.html` | 标题改成「小兔鲜儿」，图标字体改指 `/iconfont.css` | 原来标题是 Vite App，字体从 alicdn 外链加载，离线会掉图标 |
 
 图标字体已落到 `public/iconfont.css`（woff2 是内嵌 data URI，整站零外链）。
