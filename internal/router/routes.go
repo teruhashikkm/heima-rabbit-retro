@@ -5,6 +5,7 @@ import (
 
 	"vue-rabbit-server/internal/controller"
 	"vue-rabbit-server/internal/middleware"
+	"vue-rabbit-server/internal/service/address"
 	"vue-rabbit-server/internal/service/cart"
 	"vue-rabbit-server/internal/service/category"
 	"vue-rabbit-server/internal/service/goods"
@@ -12,7 +13,7 @@ import (
 	"vue-rabbit-server/internal/service/login"
 )
 
-// registerRoutes 逐模块登记路由，一个模块一行。
+// registerRoutes 逐模块登记路由，一个模块一段。
 func registerRoutes(api *gin.RouterGroup, d Deps) {
 	// 首页
 	controller.NewHomeController(home.New(d.Store.Category, d.Store.Goods, d.Store.Home)).Register(api)
@@ -29,4 +30,5 @@ func registerRoutes(api *gin.RouterGroup, d Deps) {
 	// 需要登录的接口统一挂 /member 分组，走 Auth 拦截器
 	member := api.Group("/member", middleware.Auth())
 	controller.NewCartController(cart.New(d.Store.Cart, d.Store.Goods)).Register(member)
+	controller.NewAddressController(address.New(d.Store.Address)).Register(member)
 }

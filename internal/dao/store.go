@@ -7,6 +7,8 @@ type Store struct {
 	Home     *HomeDao
 	User     *UserDao
 	Cart     *CartDao
+	Order    *OrderDao
+	Address  *AddressDao
 }
 
 func NewStore() *Store {
@@ -16,5 +18,7 @@ func NewStore() *Store {
 		Home:     NewHomeDao(),
 		User:     NewUserDao(),
 		Cart:     NewCartDao(),
+		Order:    NewOrderDao(),
+		Address:  NewAddressDao(),
 	}
 }
