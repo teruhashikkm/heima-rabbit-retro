@@ -3,6 +3,7 @@ package dao
 import (
 	"fmt"
 	"sort"
+	"strconv"
 	"sync"
 	"time"
 
@@ -12,23 +13,43 @@ import (
 
 // OrderDao 订单表。
 type OrderDao struct {
-	mu     sync.Mutex
-	orders []entity.Order
-	seq    int
+	mu      sync.Mutex
+	orders  []entity.Order
+	seeded  map[string]bool // 已经拷贝过演示订单的用户
+	seedSeq int
+	seq     int
 }
 
-// NewOrderDao 载入演示订单。待付款单的付款截止时间按启动时间往后推，
-// 免得写死的日期过一天就变成负数倒计时。
+// NewOrderDao 订单表。演示订单不在这里一次性载入，而是等某个用户第一次
+// 打开订单相关接口时再拷一份给他（见 seed），这样任何账号登录都能看到订单，
+// 而不是只有 fakedb 里写死的那一个 userId 有数据。
 func NewOrderDao() *OrderDao {
-	d := &OrderDao{}
+	return &OrderDao{seeded: map[string]bool{}}
+}
+
+// seed 把演示订单复制一份记到 userId 名下。调用方必须已持有 d.mu。
+// 订单号形如 21795372872701，直接照搬会撞号（收银台按订单号取单），
+// 所以第二份起在末尾追加序号，第一份保持原号方便对照文档。
+func (d *OrderDao) seed(userId string) {
+	if d.seeded[userId] {
+		return
+	}
+	d.seeded[userId] = true
+	d.seedSeq++
+	suffix := ""
+	if d.seedSeq > 1 {
+		suffix = strconv.Itoa(d.seedSeq)
+	}
 	deadline := time.Now().Add(30 * time.Minute).Format("2006-01-02 15:04:05")
 	for _, o := range fakedb.Orders {
+		o.UserId = userId
+		o.Id += suffix
+		// 待付款单的截止时间按当前时间往后推，免得写死的日期过一天就变成负数倒计时。
 		if o.OrderState == 1 && o.PayLatestTime == "" {
 			o.PayLatestTime = deadline
 		}
 		d.orders = append(d.orders, o)
 	}
-	return d
 }
 
 func (d *OrderDao) nextId(prefix string) string {
@@ -47,6 +68,7 @@ func (d *OrderDao) Add(o entity.Order) entity.Order {
 func (d *OrderDao) ById(userId, id string) (entity.Order, bool) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
+	d.seed(userId)
 	for _, o := range d.orders {
 		if o.Id == id && o.UserId == userId {
 			return o, true
@@ -59,6 +81,7 @@ func (d *OrderDao) ById(userId, id string) (entity.Order, bool) {
 func (d *OrderDao) List(userId string, state int, page, size int) ([]entity.Order, int) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
+	d.seed(userId)
 	var hit []entity.Order
 	for _, o := range d.orders {
 		if o.UserId != userId {
