@@ -34,5 +34,9 @@ func registerRoutes(api *gin.RouterGroup, d Deps) {
 	controller.NewAddressController(address.New(d.Store.Address)).Register(member)
 
 	// 订单
-	controller.NewOrderController(order.New(d.Store.Order, d.Store.Cart, d.Store.Address, d.Store.Goods)).Register(member)
+	orderSvc := order.New(d.Store.Order, d.Store.Cart, d.Store.Address, d.Store.Goods)
+	controller.NewOrderController(orderSvc).Register(member)
+
+	// 支付：收银台由浏览器直接打开，拿不到 Authorization，不挂 Auth
+	controller.NewPayController(orderSvc).Register(api)
 }
