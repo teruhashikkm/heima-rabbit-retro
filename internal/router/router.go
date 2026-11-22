@@ -8,6 +8,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
+
+	"vue-rabbit-server/internal/assets"
 )
 
 // Deps 路由依赖。
@@ -19,6 +21,10 @@ type Deps struct {
 func New(d Deps) *gin.Engine {
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery())
+
+	// 图片走二进制内的 embed FS，同源、无外链
+	images := http.StripPrefix("/images/", http.FileServer(http.FS(assets.FS())))
+	r.GET("/images/*filepath", gin.WrapH(images))
 
 	api := r.Group("/api")
 	api.GET("/health", func(c *gin.Context) {
