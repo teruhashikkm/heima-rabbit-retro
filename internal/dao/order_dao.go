@@ -2,10 +2,12 @@ package dao
 
 import (
 	"fmt"
+	"sort"
 	"sync"
 	"time"
 
 	"vue-rabbit-server/internal/dao/entity"
+	"vue-rabbit-server/internal/fakedb"
 )
 
 // OrderDao 订单表。
@@ -15,8 +17,18 @@ type OrderDao struct {
 	seq    int
 }
 
+// NewOrderDao 载入演示订单。待付款单的付款截止时间按启动时间往后推，
+// 免得写死的日期过一天就变成负数倒计时。
 func NewOrderDao() *OrderDao {
-	return &OrderDao{}
+	d := &OrderDao{}
+	deadline := time.Now().Add(30 * time.Minute).Format("2006-01-02 15:04:05")
+	for _, o := range fakedb.Orders {
+		if o.OrderState == 1 && o.PayLatestTime == "" {
+			o.PayLatestTime = deadline
+		}
+		d.orders = append(d.orders, o)
+	}
+	return d
 }
 
 func (d *OrderDao) nextId(prefix string) string {
@@ -48,8 +60,7 @@ func (d *OrderDao) List(userId string, state int, page, size int) ([]entity.Orde
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	var hit []entity.Order
-	for i := len(d.orders) - 1; i >= 0; i-- { // 新订单在前
-		o := d.orders[i]
+	for _, o := range d.orders {
 		if o.UserId != userId {
 			continue
 		}
@@ -58,6 +69,9 @@ func (d *OrderDao) List(userId string, state int, page, size int) ([]entity.Orde
 		}
 		hit = append(hit, o)
 	}
+	// 按创建时间倒序，新订单在前。种子订单是写死在文件里的，
+	// 不能依赖插入顺序，否则「全部订单」第一条会是半年前那张已取消的单。
+	sort.SliceStable(hit, func(i, j int) bool { return hit[i].CreateTime > hit[j].CreateTime })
 	total := len(hit)
 	start := (page - 1) * size
 	if start >= total {
@@ -108,5 +122,3 @@ func (d *OrderDao) UpdateState(userId, id string, state int) (entity.Order, bool
 	}
 	return entity.Order{}, false
 }
-
-var _ = time.Now
