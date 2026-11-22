@@ -57,7 +57,8 @@ func (d *AddressDao) Add(a entity.Address) entity.Address {
 		}
 	}
 	d.list = append(d.list, a)
-	return a
+	d.ensureDefaultLocked(a.UserId, a.Id)
+	return d.byIdLocked(a.Id)
 }
 
 func (d *AddressDao) Update(userId, id string, a entity.Address) (entity.Address, bool) {
@@ -76,7 +77,8 @@ func (d *AddressDao) Update(userId, id string, a entity.Address) (entity.Address
 				}
 			}
 		}
-		return a, true
+		d.ensureDefaultLocked(userId, id)
+		return d.list[i], true
 	}
 	return entity.Address{}, false
 }
@@ -94,5 +96,40 @@ func (d *AddressDao) Delete(userId, id string) bool {
 		kept = append(kept, a)
 	}
 	d.list = kept
+	if found {
+		d.ensureDefaultLocked(userId, "")
+	}
 	return found
+}
+
+func (d *AddressDao) byIdLocked(id string) entity.Address {
+	for _, a := range d.list {
+		if a.Id == id {
+			return a
+		}
+	}
+	return entity.Address{}
+}
+
+// ensureDefaultLocked 保证每个用户至少留一个默认地址（isDefault=0）。
+// 前端结算页是用 isDefault===0 找默认地址的，一个都没有时它拿到 undefined，
+// 后面 curAddress.id 直接报错，整页白掉。
+func (d *AddressDao) ensureDefaultLocked(userId, preferId string) {
+	for _, a := range d.list {
+		if a.UserId == userId && a.IsDefault == 0 {
+			return
+		}
+	}
+	for i := range d.list {
+		if d.list[i].UserId == userId && d.list[i].Id == preferId {
+			d.list[i].IsDefault = 0
+			return
+		}
+	}
+	for i := range d.list {
+		if d.list[i].UserId == userId {
+			d.list[i].IsDefault = 0
+			return
+		}
+	}
 }
