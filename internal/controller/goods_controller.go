@@ -81,14 +81,14 @@ func toDetailVO(d goods.Detail) vo.GoodsDetailVO {
 	out := vo.GoodsDetailVO{
 		Id: d.Id, Name: d.Name, SpuCode: d.SpuCode, Desc: d.Desc,
 		Price: d.Price, OldPrice: d.OldPrice, Inventory: d.Inventory,
-		Brand:         vo.BrandVO{Id: d.Brand.Id, Name: d.Brand.Name, NameEn: d.Brand.NameEn, Logo: d.Brand.Logo},
-		SalesCount:    d.SalesCount,
-		CommentCount:  d.CommentCount,
-		CollectCount:  d.CollectCount,
-		MainVideos:    []string{},
-		VideoScale:    1,
-		MainPictures:  d.MainPictures,
-		IsPreSale:     false,
+		Brand:        vo.BrandVO{Id: d.Brand.Id, Name: d.Brand.Name, NameEn: d.Brand.NameEn, Logo: d.Brand.Logo},
+		SalesCount:   d.SalesCount,
+		CommentCount: d.CommentCount,
+		CollectCount: d.CollectCount,
+		MainVideos:   []string{},
+		VideoScale:   1,
+		MainPictures: d.MainPictures,
+		IsPreSale:    false,
 		Details:      vo.GoodsDetailsVO{Pictures: d.Details.Pictures},
 	}
 	for _, sp := range d.Specs {

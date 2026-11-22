@@ -32,7 +32,7 @@ func (s *Service) Tree(topId string) (Tree, error) {
 		out.Children = append(out.Children, SubCategory{
 			Id: child.Id, Name: child.Name, Picture: child.Picture,
 			ParentId: top.Id, ParentName: top.Name,
-			Goods:    s.items(child.Id, "", 0),
+			Goods: s.items(child.Id, "", 0),
 		})
 	}
 	return out, nil
@@ -48,7 +48,7 @@ func (s *Service) SubFilter(subId string) (SubCategory, error) {
 	return SubCategory{
 		Id: sub.Id, Name: sub.Name, Picture: sub.Picture,
 		ParentId: sub.ParentId, ParentName: parent.Name,
-		Goods:    s.items(sub.Id, "", 0),
+		Goods: s.items(sub.Id, "", 0),
 	}, nil
 }
 

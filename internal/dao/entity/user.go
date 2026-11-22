@@ -53,27 +53,27 @@ type CartItem struct {
 
 // Order 订单。
 type Order struct {
-	Id              string
-	UserId          string
-	CreateTime      string
-	PayType         int
-	OrderState      int
-	PayLatestTime   string
-	PayTime         string
-	PostFee         int
-	PayMoney        float64
-	TotalMoney      float64
-	TotalNum        int
-	PayChannel      int
+	Id               string
+	UserId           string
+	CreateTime       string
+	PayType          int
+	OrderState       int
+	PayLatestTime    string
+	PayTime          string
+	PostFee          int
+	PayMoney         float64
+	TotalMoney       float64
+	TotalNum         int
+	PayChannel       int
 	DeliveryTimeType int
-	BuyerMessage    string
-	ReceiverContact string
-	ReceiverMobile  string
-	ProvinceCode    string
-	CityCode        string
-	CountyCode      string
-	ReceiverAddress string
-	Skus            []OrderSku
+	BuyerMessage     string
+	ReceiverContact  string
+	ReceiverMobile   string
+	ProvinceCode     string
+	CityCode         string
+	CountyCode       string
+	ReceiverAddress  string
+	Skus             []OrderSku
 }
 
 // OrderSku 订单里的商品行。

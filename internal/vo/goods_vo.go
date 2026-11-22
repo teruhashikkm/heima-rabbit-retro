@@ -9,8 +9,8 @@ type SpecValueVO struct {
 
 // SpecVO 规格维度，id 供前端做 key。
 type SpecVO struct {
-	Id     string       `json:"id"`
-	Name   string       `json:"name"`
+	Id     string        `json:"id"`
+	Name   string        `json:"name"`
 	Values []SpecValueVO `json:"values"`
 }
 

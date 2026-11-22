@@ -9,11 +9,11 @@ import (
 
 // HomeDao 首页聚合数据，只读。
 type HomeDao struct {
-	banners []entity.Banner
-	brands  []entity.Brand
-	panels  []entity.HomePanel
-	news    []entity.GoodsItem
-	hots    []entity.HotItem
+	banners  []entity.Banner
+	brands   []entity.Brand
+	panels   []entity.HomePanel
+	news     []entity.GoodsItem
+	hots     []entity.HotItem
 	relevant []entity.GoodsItem
 }
 
