@@ -11,6 +11,7 @@ import (
 	"vue-rabbit-server/internal/service/goods"
 	"vue-rabbit-server/internal/service/home"
 	"vue-rabbit-server/internal/service/login"
+	"vue-rabbit-server/internal/service/order"
 )
 
 // registerRoutes 逐模块登记路由，一个模块一段。
@@ -31,4 +32,7 @@ func registerRoutes(api *gin.RouterGroup, d Deps) {
 	member := api.Group("/member", middleware.Auth())
 	controller.NewCartController(cart.New(d.Store.Cart, d.Store.Goods)).Register(member)
 	controller.NewAddressController(address.New(d.Store.Address)).Register(member)
+
+	// 订单
+	controller.NewOrderController(order.New(d.Store.Order, d.Store.Cart, d.Store.Address, d.Store.Goods)).Register(member)
 }

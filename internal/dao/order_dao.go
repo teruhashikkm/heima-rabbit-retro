@@ -70,6 +70,32 @@ func (d *OrderDao) List(userId string, state int, page, size int) ([]entity.Orde
 	return hit[start:end], total
 }
 
+// ByAnyUser 不校验归属，仅供本地模拟收银台展示金额。
+func (d *OrderDao) ByAnyUser(id string) (entity.Order, bool) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	for _, o := range d.orders {
+		if o.Id == id {
+			return o, true
+		}
+	}
+	return entity.Order{}, false
+}
+
+// PayAnyUser 不校验归属地改状态，仅供本地模拟收银台使用。
+func (d *OrderDao) PayAnyUser(id string, state int) (entity.Order, bool) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	for i := range d.orders {
+		if d.orders[i].Id == id {
+			d.orders[i].OrderState = state
+			d.orders[i].PayTime = time.Now().Format("2006-01-02 15:04:05")
+			return d.orders[i], true
+		}
+	}
+	return entity.Order{}, false
+}
+
 func (d *OrderDao) UpdateState(userId, id string, state int) (entity.Order, bool) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
