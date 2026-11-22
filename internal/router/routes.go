@@ -4,6 +4,8 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"vue-rabbit-server/internal/controller"
+	"vue-rabbit-server/internal/middleware"
+	"vue-rabbit-server/internal/service/cart"
 	"vue-rabbit-server/internal/service/category"
 	"vue-rabbit-server/internal/service/goods"
 	"vue-rabbit-server/internal/service/home"
@@ -23,4 +25,8 @@ func registerRoutes(api *gin.RouterGroup, d Deps) {
 
 	// 登录
 	controller.NewLoginController(login.New(d.Store.User)).Register(api)
+
+	// 需要登录的接口统一挂 /member 分组，走 Auth 拦截器
+	member := api.Group("/member", middleware.Auth())
+	controller.NewCartController(cart.New(d.Store.Cart, d.Store.Goods)).Register(member)
 }
