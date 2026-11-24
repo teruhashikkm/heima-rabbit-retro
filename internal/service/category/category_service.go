@@ -16,6 +16,9 @@ var ErrNotFound = errors.New("分类不存在")
 // 不截的话「收纳」那种 60 个商品会把一行撑爆。
 const TreeGoodsLimit = 5
 
+// rootCategoryId 一级分类的 parentId，二级分类的 parentId 是一级分类 id。
+const rootCategoryId = "0"
+
 // Service 分类页：一级分类树、二级分类筛选、二级分类分页。
 type Service struct {
 	category *dao.CategoryDao
@@ -44,9 +47,14 @@ func (s *Service) Tree(topId string) (Tree, error) {
 }
 
 // SubFilter 二级分类的面包屑与商品列表。
+//
+// 只认二级分类 id：传一级分类 id 时按「二级分类里没有这个 id」处理，
+// 与原接口一致地返回参数错误（HTTP 400 + 业务码 10017）。
+// 原接口不会降级成「整个一级分类下所有商品」，那样面包屑的 parentId
+// 会指回它自己，前端 SubCategory 页也拿不到可用的筛选条件。
 func (s *Service) SubFilter(subId string) (SubCategory, error) {
 	sub, ok := s.category.ById(subId)
-	if !ok {
+	if !ok || sub.ParentId == rootCategoryId {
 		return SubCategory{}, ErrNotFound
 	}
 	parent, _ := s.category.ById(sub.ParentId)
