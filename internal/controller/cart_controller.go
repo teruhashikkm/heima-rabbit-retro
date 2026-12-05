@@ -31,6 +31,13 @@ func (h *CartController) Register(g *gin.RouterGroup) {
 	g.POST("/cart/merge", h.merge)
 }
 
+// @Summary      加入购物车
+// @Tags         购物车
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.AddCartRequest  true  "skuId 与数量"
+// @Success      200  {object}  result.Body{result=vo.CartItemVO}
+// @Router       /member/cart [post]
 func (h *CartController) add(c *gin.Context) {
 	var req request.AddCartRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -45,6 +52,11 @@ func (h *CartController) add(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(toCartVO(it)))
 }
 
+// @Summary      购物车列表
+// @Tags         购物车
+// @Produce      json
+// @Success      200  {object}  result.Body{result=[]vo.CartItemVO}
+// @Router       /member/cart [get]
 func (h *CartController) list(c *gin.Context) {
 	list := h.svc.List(middleware.UserId(c))
 	out := make([]vo.CartItemVO, 0, len(list))
@@ -54,6 +66,13 @@ func (h *CartController) list(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      删除购物车商品
+// @Tags         购物车
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.DeleteCartRequest  true  "skuId 集合"
+// @Success      200  {object}  result.Body
+// @Router       /member/cart [delete]
 func (h *CartController) del(c *gin.Context) {
 	var req request.DeleteCartRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -63,6 +82,14 @@ func (h *CartController) del(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(h.svc.Delete(middleware.UserId(c), req.Ids)))
 }
 
+// @Summary      修改购物车商品
+// @Tags         购物车
+// @Accept       json
+// @Produce      json
+// @Param        id    path  string  true  "skuId"
+// @Param        body  body  request.UpdateCartRequest  true  "选中状态或数量"
+// @Success      200  {object}  result.Body{result=vo.CartItemVO}
+// @Router       /member/cart/{id} [put]
 func (h *CartController) update(c *gin.Context) {
 	var req request.UpdateCartRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -77,6 +104,13 @@ func (h *CartController) update(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(toCartVO(it)))
 }
 
+// @Summary      全选/取消全选
+// @Tags         购物车
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.SelectedRequest  true  "选中状态与 skuId 集合"
+// @Success      200  {object}  result.Body
+// @Router       /member/cart/selected [put]
 func (h *CartController) selected(c *gin.Context) {
 	var req request.SelectedRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -87,6 +121,13 @@ func (h *CartController) selected(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(nil))
 }
 
+// @Summary      合并本地购物车
+// @Tags         购物车
+// @Accept       json
+// @Produce      json
+// @Param        body  body  []request.MergeItem  true  "本地购物车条目"
+// @Success      200  {object}  result.Body
+// @Router       /member/cart/merge [post]
 func (h *CartController) merge(c *gin.Context) {
 	var req []request.MergeItem
 	if err := c.ShouldBindJSON(&req); err != nil {

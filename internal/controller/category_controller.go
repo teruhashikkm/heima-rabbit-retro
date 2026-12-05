@@ -27,6 +27,13 @@ func (h *CategoryController) Register(g *gin.RouterGroup) {
 	g.POST("/category/goods/temporary", h.page)
 }
 
+// @Summary      一级分类页
+// @Description  传一级分类 id，返回其下二级分类及商品
+// @Tags         分类
+// @Produce      json
+// @Param        id  query  string  true  "一级分类 id"
+// @Success      200  {object}  result.Body{result=vo.CategoryTreeVO}
+// @Router       /category [get]
 func (h *CategoryController) tree(c *gin.Context) {
 	var q request.CategoryQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -49,6 +56,13 @@ func (h *CategoryController) tree(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      二级分类页
+// @Description  传二级分类 id，传一级 id 会返回 400
+// @Tags         分类
+// @Produce      json
+// @Param        id  query  string  true  "二级分类 id"
+// @Success      200  {object}  result.Body{result=vo.SubFilterVO}
+// @Router       /category/sub/filter [get]
 func (h *CategoryController) subFilter(c *gin.Context) {
 	var q request.SubFilterQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -67,6 +81,13 @@ func (h *CategoryController) subFilter(c *gin.Context) {
 	}))
 }
 
+// @Summary      分类商品分页
+// @Tags         分类
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.GoodsPageRequest  true  "分页参数"
+// @Success      200  {object}  result.Body{result=vo.GoodsPageVO}
+// @Router       /category/goods/temporary [post]
 func (h *CategoryController) page(c *gin.Context) {
 	var req request.GoodsPageRequest
 	if err := c.ShouldBindJSON(&req); err != nil {

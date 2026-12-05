@@ -27,6 +27,12 @@ func (h *GoodsController) Register(g *gin.RouterGroup) {
 	g.GET("/goods/stock/:id", h.stock)
 }
 
+// @Summary      商品详情
+// @Tags         商品
+// @Produce      json
+// @Param        id  query  string  true  "spuId"
+// @Success      200  {object}  result.Body{result=vo.GoodsDetailVO}
+// @Router       /goods [get]
 func (h *GoodsController) detail(c *gin.Context) {
 	var q request.GoodsQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -41,6 +47,14 @@ func (h *GoodsController) detail(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(toDetailVO(d)))
 }
 
+// @Summary      详情页热榜
+// @Tags         商品
+// @Produce      json
+// @Param        id     query  string  true   "当前 spuId"
+// @Param        type   query  int     false  "1=24小时榜 2=周榜"
+// @Param        limit  query  int     false  "数量，默认 3"
+// @Success      200  {object}  result.Body{result=[]vo.GoodsItemVO}
+// @Router       /goods/hot [get]
 func (h *GoodsController) hot(c *gin.Context) {
 	var q request.HotGoodsQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -58,12 +72,24 @@ func (h *GoodsController) hot(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(toItemsVO(list)))
 }
 
+// @Summary      猜你喜欢
+// @Tags         商品
+// @Produce      json
+// @Param        limit  query  int  false  "数量，默认 4，上限 20"
+// @Success      200  {object}  result.Body{result=[]vo.GoodsItemVO}
+// @Router       /goods/relevant [get]
 func (h *GoodsController) relevant(c *gin.Context) {
 	var q request.LimitQuery
 	_ = c.ShouldBindQuery(&q)
 	c.JSON(http.StatusOK, result.OK(toItemsVO(h.svc.Relevant(q.Normalize(4, 20)))))
 }
 
+// @Summary      商品库存
+// @Tags         商品
+// @Produce      json
+// @Param        id  path  string  true  "spuId"
+// @Success      200  {object}  result.Body{result=vo.StockVO}
+// @Router       /goods/stock/{id} [get]
 func (h *GoodsController) stock(c *gin.Context) {
 	s, err := h.svc.Stock(c.Param("id"))
 	if err != nil {

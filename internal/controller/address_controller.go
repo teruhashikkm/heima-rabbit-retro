@@ -28,6 +28,11 @@ func (h *AddressController) Register(g *gin.RouterGroup) {
 	g.DELETE("/address/:id", h.del)
 }
 
+// @Summary      地址列表
+// @Tags         收货地址
+// @Produce      json
+// @Success      200  {object}  result.Body{result=[]vo.AddressVO}
+// @Router       /member/address [get]
 func (h *AddressController) list(c *gin.Context) {
 	list := h.svc.List(middleware.UserId(c))
 	out := make([]vo.AddressVO, 0, len(list))
@@ -37,6 +42,13 @@ func (h *AddressController) list(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      新增地址
+// @Tags         收货地址
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.AddressRequest  true  "地址信息"
+// @Success      200  {object}  result.Body{result=map[string]string}
+// @Router       /member/address [post]
 func (h *AddressController) add(c *gin.Context) {
 	var req request.AddressRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -47,6 +59,14 @@ func (h *AddressController) add(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(map[string]string{"id": a.Id}))
 }
 
+// @Summary      修改地址
+// @Tags         收货地址
+// @Accept       json
+// @Produce      json
+// @Param        id    path  string  true  "地址 id"
+// @Param        body  body  request.AddressRequest  true  "地址信息"
+// @Success      200  {object}  result.Body{result=map[string]string}
+// @Router       /member/address/{id} [put]
 func (h *AddressController) update(c *gin.Context) {
 	var req request.AddressRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -61,6 +81,12 @@ func (h *AddressController) update(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(map[string]string{"id": a.Id}))
 }
 
+// @Summary      删除地址
+// @Tags         收货地址
+// @Produce      json
+// @Param        id  path  string  true  "地址 id"
+// @Success      200  {object}  result.Body{result=map[string]string}
+// @Router       /member/address/{id} [delete]
 func (h *AddressController) del(c *gin.Context) {
 	if !h.svc.Delete(middleware.UserId(c), c.Param("id")) {
 		c.JSON(http.StatusBadRequest, result.Of("10017", "地址不存在", nil))

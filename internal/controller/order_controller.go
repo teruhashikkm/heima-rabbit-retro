@@ -28,6 +28,11 @@ func (h *OrderController) Register(g *gin.RouterGroup) {
 	g.GET("/order/:id", h.detail)
 }
 
+// @Summary      结算页预览
+// @Tags         订单
+// @Produce      json
+// @Success      200  {object}  result.Body{result=vo.PreOrderVO}
+// @Router       /member/order/pre [get]
 func (h *OrderController) pre(c *gin.Context) {
 	p, err := h.svc.Pre(middleware.UserId(c))
 	if err != nil {
@@ -59,6 +64,13 @@ func (h *OrderController) pre(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      提交订单
+// @Tags         订单
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.SubmitOrderRequest  true  "下单参数"
+// @Success      200  {object}  result.Body{result=vo.OrderVO}
+// @Router       /member/order [post]
 func (h *OrderController) submit(c *gin.Context) {
 	var req request.SubmitOrderRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -78,6 +90,14 @@ func (h *OrderController) submit(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(toOrderVO(o)))
 }
 
+// @Summary      订单列表
+// @Tags         订单
+// @Produce      json
+// @Param        orderState  query  string  false  "unpay/deliver/receive/comment/complete/cancel 或 1~6"
+// @Param        page        query  int     false  "页码"
+// @Param        pageSize    query  int     false  "每页条数"
+// @Success      200  {object}  result.Body{result=vo.OrderPageVO}
+// @Router       /member/order [get]
 func (h *OrderController) list(c *gin.Context) {
 	var q request.OrderListQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -98,6 +118,12 @@ func (h *OrderController) list(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      订单详情
+// @Tags         订单
+// @Produce      json
+// @Param        id  path  string  true  "订单 id"
+// @Success      200  {object}  result.Body{result=vo.OrderVO}
+// @Router       /member/order/{id} [get]
 func (h *OrderController) detail(c *gin.Context) {
 	o, err := h.svc.Detail(middleware.UserId(c), c.Param("id"))
 	if err != nil {

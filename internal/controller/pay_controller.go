@@ -28,6 +28,14 @@ func (h *PayController) Register(g *gin.RouterGroup) {
 }
 
 // cashier 渲染收银台页面，点确认后 POST 回来。
+// @Summary      收银台页面
+// @Description  返回 HTML 页面，不是 JSON
+// @Tags         支付
+// @Produce      html
+// @Param        orderId   query  string  true  "订单 id"
+// @Param        redirect  query  string  false  "支付完成后跳转地址"
+// @Success      200  {string}  string
+// @Router       /pay/aliPay [get]
 func (h *PayController) cashier(c *gin.Context) {
 	orderId := c.Query("orderId")
 	redirect := c.Query("redirect")
@@ -42,6 +50,15 @@ func (h *PayController) cashier(c *gin.Context) {
 	})
 }
 
+// @Summary      支付确认
+// @Description  有 redirect 时 302 跳转，否则返回 JSON
+// @Tags         支付
+// @Accept       x-www-form-urlencoded
+// @Produce      json
+// @Param        orderId   formData  string  true  "订单 id"
+// @Param        redirect  formData  string  false  "回调地址"
+// @Success      200  {object}  map[string]string
+// @Router       /pay/aliPay/confirm [post]
 func (h *PayController) confirm(c *gin.Context) {
 	orderId := c.PostForm("orderId")
 	redirect := c.PostForm("redirect")

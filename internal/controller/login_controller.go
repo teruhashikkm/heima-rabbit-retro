@@ -27,6 +27,13 @@ func (h *LoginController) Register(g *gin.RouterGroup) {
 	g.POST("/login/code", h.byCode)
 }
 
+// @Summary      账号密码登录
+// @Tags         登录
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.LoginRequest  true  "账号密码"
+// @Success      200  {object}  result.Body{result=vo.LoginVO}
+// @Router       /login [post]
 func (h *LoginController) byPassword(c *gin.Context) {
 	var req request.LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -46,6 +53,12 @@ func (h *LoginController) byPassword(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(toLoginVO(u)))
 }
 
+// @Summary      发送短信验证码
+// @Tags         登录
+// @Produce      json
+// @Param        mobile  query  string  true  "手机号"
+// @Success      200  {object}  result.Body
+// @Router       /login/code [get]
 func (h *LoginController) sendCode(c *gin.Context) {
 	var q request.CodeSendQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -56,6 +69,13 @@ func (h *LoginController) sendCode(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(nil))
 }
 
+// @Summary      验证码登录
+// @Tags         登录
+// @Accept       json
+// @Produce      json
+// @Param        body  body  request.CodeLoginRequest  true  "手机号与验证码"
+// @Success      200  {object}  result.Body{result=vo.LoginVO}
+// @Router       /login/code [post]
 func (h *LoginController) byCode(c *gin.Context) {
 	var req request.CodeLoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {

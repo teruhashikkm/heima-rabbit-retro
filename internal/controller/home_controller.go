@@ -32,6 +32,12 @@ func (h *HomeController) Register(g *gin.RouterGroup) {
 	g.GET("/home/goods", h.goods)
 }
 
+// @Summary      首页分类导航
+// @Description  获取全部分类(包含推荐商品)
+// @Tags         首页
+// @Produce      json
+// @Success      200  {object}  result.Body{result=[]vo.CategoryHeadVO}
+// @Router       /home/category/head [get]
 func (h *HomeController) categoryHead(c *gin.Context) {
 	list := h.svc.CategoryHead()
 	out := make([]vo.CategoryHeadVO, 0, len(list))
@@ -46,6 +52,12 @@ func (h *HomeController) categoryHead(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      首页轮播图
+// @Tags         首页
+// @Produce      json
+// @Param        distributionSite  query  string  false  "1=首页 2=分类页"
+// @Success      200  {object}  result.Body{result=[]vo.BannerVO}
+// @Router       /home/banner [get]
 func (h *HomeController) banner(c *gin.Context) {
 	var q request.BannerQuery
 	if err := c.ShouldBindQuery(&q); err != nil {
@@ -83,12 +95,23 @@ func refererCategory(raw string) string {
 	return last
 }
 
+// @Summary      新鲜好物
+// @Tags         首页
+// @Produce      json
+// @Param        limit  query  int  false  "数量，默认 4，上限 30"
+// @Success      200  {object}  result.Body{result=[]vo.GoodsItemVO}
+// @Router       /home/new [get]
 func (h *HomeController) newGoods(c *gin.Context) {
 	var q request.LimitQuery
 	_ = c.ShouldBindQuery(&q)
 	c.JSON(http.StatusOK, result.OK(toGoodsVOs(h.svc.NewGoods(q.Normalize(4, 30)))))
 }
 
+// @Summary      人气推荐
+// @Tags         首页
+// @Produce      json
+// @Success      200  {object}  result.Body{result=[]vo.HotItemVO}
+// @Router       /home/hot [get]
 func (h *HomeController) hot(c *gin.Context) {
 	list := h.svc.Hot()
 	out := make([]vo.HotItemVO, 0, len(list))
@@ -98,6 +121,12 @@ func (h *HomeController) hot(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      热门品牌
+// @Tags         首页
+// @Produce      json
+// @Param        limit  query  int  false  "数量，默认 10，上限 30"
+// @Success      200  {object}  result.Body{result=[]vo.BrandVO}
+// @Router       /home/brand [get]
 func (h *HomeController) brand(c *gin.Context) {
 	var q request.LimitQuery
 	_ = c.ShouldBindQuery(&q)
@@ -112,6 +141,11 @@ func (h *HomeController) brand(c *gin.Context) {
 	c.JSON(http.StatusOK, result.OK(out))
 }
 
+// @Summary      首页楼层商品
+// @Tags         首页
+// @Produce      json
+// @Success      200  {object}  result.Body{result=[]vo.HomePanelVO}
+// @Router       /home/goods [get]
 func (h *HomeController) goods(c *gin.Context) {
 	list := h.svc.Panels()
 	out := make([]vo.HomePanelVO, 0, len(list))

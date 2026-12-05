@@ -1,0 +1,1480 @@
+basePath: /api
+definitions:
+  request.AddCartRequest:
+    properties:
+      count:
+        type: integer
+      skuId:
+        type: string
+    required:
+    - skuId
+    type: object
+  request.AddressRequest:
+    properties:
+      address:
+        type: string
+      addressTags:
+        type: string
+      cityCode:
+        type: string
+      contact:
+        type: string
+      countyCode:
+        type: string
+      fullLocation:
+        type: string
+      isDefault:
+        type: integer
+      postalCode:
+        type: string
+      provinceCode:
+        type: string
+      receiver:
+        type: string
+    required:
+    - contact
+    - receiver
+    type: object
+  request.CodeLoginRequest:
+    properties:
+      code:
+        type: string
+      mobile:
+        type: string
+    required:
+    - mobile
+    type: object
+  request.DeleteCartRequest:
+    properties:
+      ids:
+        items:
+          type: string
+        type: array
+    required:
+    - ids
+    type: object
+  request.GoodsPageRequest:
+    properties:
+      categoryId:
+        type: string
+      page:
+        type: integer
+      pageSize:
+        type: integer
+      sortField:
+        type: string
+    type: object
+  request.LoginRequest:
+    properties:
+      account:
+        type: string
+      password:
+        type: string
+    required:
+    - account
+    - password
+    type: object
+  request.MergeItem:
+    properties:
+      count:
+        type: integer
+      selected:
+        type: boolean
+      skuId:
+        type: string
+    type: object
+  request.SelectedRequest:
+    properties:
+      ids:
+        items:
+          type: string
+        type: array
+      selected:
+        type: boolean
+    required:
+    - ids
+    type: object
+  request.SubmitOrderRequest:
+    properties:
+      addressId:
+        type: string
+      buyerMessage:
+        type: string
+      deliveryTimeType:
+        type: integer
+      goods:
+        items:
+          $ref: '#/definitions/request.SubmitOrderSku'
+        type: array
+      payChannel:
+        type: integer
+      payType:
+        type: integer
+    required:
+    - addressId
+    - goods
+    type: object
+  request.SubmitOrderSku:
+    properties:
+      count:
+        type: integer
+      skuId:
+        type: string
+    required:
+    - count
+    - skuId
+    type: object
+  request.UpdateCartRequest:
+    properties:
+      count:
+        type: integer
+      selected:
+        type: boolean
+    type: object
+  result.Body:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+      msg:
+        type: string
+      result: {}
+    type: object
+  vo.AddressVO:
+    properties:
+      address:
+        type: string
+      addressTags:
+        type: string
+      cityCode:
+        type: string
+      contact:
+        type: string
+      countyCode:
+        type: string
+      fullLocation:
+        type: string
+      id:
+        type: string
+      isDefault:
+        type: integer
+      postalCode:
+        type: string
+      provinceCode:
+        type: string
+      receiver:
+        type: string
+    type: object
+  vo.BannerVO:
+    properties:
+      hrefUrl:
+        type: string
+      id:
+        type: string
+      imgUrl:
+        type: string
+      type:
+        type: string
+    type: object
+  vo.BrandVO:
+    properties:
+      desc:
+        type: string
+      id:
+        type: string
+      logo:
+        type: string
+      name:
+        type: string
+      nameEn:
+        type: string
+      picture:
+        type: string
+      place:
+        type: string
+      type: {}
+    type: object
+  vo.CartItemVO:
+    properties:
+      attrsText:
+        type: string
+      count:
+        type: integer
+      discount: {}
+      id:
+        type: string
+      isCollect:
+        type: boolean
+      isEffective:
+        type: boolean
+      name:
+        type: string
+      nowOriginalPrice:
+        type: string
+      nowPrice:
+        type: string
+      picture:
+        type: string
+      postFee:
+        type: integer
+      price:
+        type: string
+      selected:
+        type: boolean
+      skuId:
+        type: string
+      specs:
+        items:
+          type: string
+        type: array
+      stock:
+        type: integer
+    type: object
+  vo.CategoryChildVO:
+    properties:
+      children: {}
+      goods: {}
+      id:
+        type: string
+      name:
+        type: string
+      picture:
+        type: string
+    type: object
+  vo.CategoryHeadVO:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/vo.CategoryChildVO'
+        type: array
+      goods:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      picture:
+        type: string
+    type: object
+  vo.CategoryTreeVO:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/vo.SubCategoryVO'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      picture:
+        type: string
+    type: object
+  vo.GoodsCategoryVO:
+    properties:
+      id:
+        type: string
+      layer:
+        type: integer
+      name:
+        type: string
+      parent: {}
+    type: object
+  vo.GoodsDetailVO:
+    properties:
+      brand:
+        $ref: '#/definitions/vo.BrandVO'
+      categories:
+        items:
+          $ref: '#/definitions/vo.GoodsCategoryVO'
+        type: array
+      collectCount:
+        type: integer
+      commentCount:
+        type: integer
+      desc:
+        type: string
+      details:
+        $ref: '#/definitions/vo.GoodsDetailsVO'
+      discount: {}
+      hotByDay:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      id:
+        type: string
+      inventory:
+        type: integer
+      isCollect: {}
+      isPreSale:
+        type: boolean
+      mainPictures:
+        items:
+          type: string
+        type: array
+      mainVideos:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      oldPrice:
+        type: string
+      price:
+        type: string
+      recommends: {}
+      salesCount:
+        type: integer
+      similarProducts:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      skus:
+        items:
+          $ref: '#/definitions/vo.SkuVO'
+        type: array
+      specs:
+        items:
+          $ref: '#/definitions/vo.SpecVO'
+        type: array
+      spuCode:
+        type: string
+      userAddresses: {}
+      videoScale:
+        type: integer
+    type: object
+  vo.GoodsDetailsVO:
+    properties:
+      pictures:
+        items:
+          type: string
+        type: array
+      properties:
+        items:
+          $ref: '#/definitions/vo.PropertyVO'
+        type: array
+    type: object
+  vo.GoodsItemVO:
+    properties:
+      desc:
+        type: string
+      discount: {}
+      id:
+        type: string
+      name:
+        type: string
+      orderNum:
+        type: integer
+      picture:
+        type: string
+      price:
+        type: string
+    type: object
+  vo.GoodsPageVO:
+    properties:
+      counts:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      page:
+        type: integer
+      pageSize:
+        type: integer
+      pages:
+        type: integer
+    type: object
+  vo.HomePanelVO:
+    properties:
+      goods:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      picture:
+        type: string
+      saleInfo:
+        type: string
+    type: object
+  vo.HotItemVO:
+    properties:
+      alt:
+        type: string
+      id:
+        type: string
+      picture:
+        type: string
+      title:
+        type: string
+    type: object
+  vo.LoginVO:
+    properties:
+      account:
+        type: string
+      avatar:
+        type: string
+      birthday:
+        type: string
+      cityCode:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      mobile:
+        type: string
+      nickname:
+        type: string
+      profession:
+        type: string
+      provinceCode:
+        type: string
+      token:
+        type: string
+    type: object
+  vo.OrderPageVO:
+    properties:
+      counts:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/vo.OrderVO'
+        type: array
+      page:
+        type: integer
+      pageSize:
+        type: integer
+      pages:
+        type: integer
+    type: object
+  vo.OrderSkuPropertyVO:
+    properties:
+      propertyMainName:
+        type: string
+      propertyValueName:
+        type: string
+    type: object
+  vo.OrderSkuVO:
+    properties:
+      attrsText:
+        type: string
+      curPrice:
+        type: number
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      properties:
+        items:
+          $ref: '#/definitions/vo.OrderSkuPropertyVO'
+        type: array
+      quantity:
+        type: integer
+      realPay:
+        type: number
+      spuId:
+        type: string
+    type: object
+  vo.OrderSummaryVO:
+    properties:
+      discountPrice:
+        type: integer
+      goodsCount:
+        type: integer
+      postFee:
+        type: integer
+      totalPayPrice:
+        type: number
+      totalPrice:
+        type: number
+    type: object
+  vo.OrderVO:
+    properties:
+      buyerMessage:
+        type: string
+      cityCode:
+        type: string
+      closeTime: {}
+      countdown:
+        type: integer
+      countyCode:
+        type: string
+      createTime:
+        type: string
+      deliveryTimeType:
+        type: integer
+      id:
+        type: string
+      orderState:
+        type: integer
+      payChannel:
+        type: integer
+      payLatestTime:
+        type: string
+      payMoney:
+        type: number
+      payState:
+        type: integer
+      payTime: {}
+      payType:
+        type: integer
+      postFee:
+        type: integer
+      provinceCode:
+        type: string
+      receiverAddress:
+        type: string
+      receiverContact:
+        type: string
+      receiverMobile:
+        type: string
+      skus:
+        items:
+          $ref: '#/definitions/vo.OrderSkuVO'
+        type: array
+      totalMoney:
+        type: number
+      totalNum:
+        type: integer
+    type: object
+  vo.PreOrderAddressVO:
+    properties:
+      address:
+        type: string
+      addressTags:
+        type: string
+      cityCode:
+        type: string
+      contact:
+        type: string
+      countyCode:
+        type: string
+      fullLocation:
+        type: string
+      id:
+        type: string
+      isDefault:
+        type: integer
+      postalCode:
+        type: string
+      provinceCode:
+        type: string
+      receiver:
+        type: string
+    type: object
+  vo.PreOrderGoodsVO:
+    properties:
+      attrsText:
+        type: string
+      count:
+        type: integer
+      id:
+        type: string
+      name:
+        type: string
+      payPrice:
+        type: string
+      picture:
+        type: string
+      price:
+        type: string
+      skuId:
+        type: string
+      totalPayPrice:
+        type: string
+      totalPrice:
+        type: string
+    type: object
+  vo.PreOrderVO:
+    properties:
+      goods:
+        items:
+          $ref: '#/definitions/vo.PreOrderGoodsVO'
+        type: array
+      summary:
+        $ref: '#/definitions/vo.OrderSummaryVO'
+      userAddresses:
+        items:
+          $ref: '#/definitions/vo.PreOrderAddressVO'
+        type: array
+    type: object
+  vo.PropertyVO:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  vo.SkuSpecVO:
+    properties:
+      name:
+        type: string
+      valueName:
+        type: string
+    type: object
+  vo.SkuVO:
+    properties:
+      id:
+        type: string
+      inventory:
+        type: integer
+      oldPrice:
+        type: string
+      price:
+        type: string
+      skuCode:
+        type: string
+      specs:
+        items:
+          $ref: '#/definitions/vo.SkuSpecVO'
+        type: array
+    type: object
+  vo.SpecVO:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      values:
+        items:
+          $ref: '#/definitions/vo.SpecValueVO'
+        type: array
+    type: object
+  vo.SpecValueVO:
+    properties:
+      desc:
+        type: string
+      name:
+        type: string
+      picture: {}
+    type: object
+  vo.StockVO:
+    properties:
+      discount: {}
+      isEffective:
+        type: boolean
+      nowPrice:
+        type: string
+      oldPrice: {}
+      stock:
+        type: integer
+    type: object
+  vo.SubCategoryVO:
+    properties:
+      brands: {}
+      categories: {}
+      goods:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      parentId:
+        type: string
+      parentName:
+        type: string
+      picture:
+        type: string
+      saleProperties: {}
+    type: object
+  vo.SubFilterVO:
+    properties:
+      goods:
+        items:
+          $ref: '#/definitions/vo.GoodsItemVO'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      parentId:
+        type: string
+      parentName:
+        type: string
+      picture:
+        type: string
+    type: object
+host: localhost:9999
+info:
+  contact:
+    name: heima-rabbit-retro
+  description: 小兔鲜商城本地后端接口。所有响应统一包裹为 {code, msg, result}。
+  title: 小兔鲜商城 API
+  version: "1.0"
+paths:
+  /category:
+    get:
+      description: 传一级分类 id，返回其下二级分类及商品
+      parameters:
+      - description: 一级分类 id
+        in: query
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.CategoryTreeVO'
+              type: object
+      summary: 一级分类页
+      tags:
+      - 分类
+  /category/goods/temporary:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 分页参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.GoodsPageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.GoodsPageVO'
+              type: object
+      summary: 分类商品分页
+      tags:
+      - 分类
+  /category/sub/filter:
+    get:
+      description: 传二级分类 id，传一级 id 会返回 400
+      parameters:
+      - description: 二级分类 id
+        in: query
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.SubFilterVO'
+              type: object
+      summary: 二级分类页
+      tags:
+      - 分类
+  /goods:
+    get:
+      parameters:
+      - description: spuId
+        in: query
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.GoodsDetailVO'
+              type: object
+      summary: 商品详情
+      tags:
+      - 商品
+  /goods/hot:
+    get:
+      parameters:
+      - description: 当前 spuId
+        in: query
+        name: id
+        required: true
+        type: string
+      - description: 1=24小时榜 2=周榜
+        in: query
+        name: type
+        type: integer
+      - description: 数量，默认 3
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.GoodsItemVO'
+                  type: array
+              type: object
+      summary: 详情页热榜
+      tags:
+      - 商品
+  /goods/relevant:
+    get:
+      parameters:
+      - description: 数量，默认 4，上限 20
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.GoodsItemVO'
+                  type: array
+              type: object
+      summary: 猜你喜欢
+      tags:
+      - 商品
+  /goods/stock/{id}:
+    get:
+      parameters:
+      - description: spuId
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.StockVO'
+              type: object
+      summary: 商品库存
+      tags:
+      - 商品
+  /home/banner:
+    get:
+      parameters:
+      - description: 1=首页 2=分类页
+        in: query
+        name: distributionSite
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.BannerVO'
+                  type: array
+              type: object
+      summary: 首页轮播图
+      tags:
+      - 首页
+  /home/brand:
+    get:
+      parameters:
+      - description: 数量，默认 10，上限 30
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.BrandVO'
+                  type: array
+              type: object
+      summary: 热门品牌
+      tags:
+      - 首页
+  /home/category/head:
+    get:
+      description: 获取全部分类(包含推荐商品)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.CategoryHeadVO'
+                  type: array
+              type: object
+      summary: 首页分类导航
+      tags:
+      - 首页
+  /home/goods:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.HomePanelVO'
+                  type: array
+              type: object
+      summary: 首页楼层商品
+      tags:
+      - 首页
+  /home/hot:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.HotItemVO'
+                  type: array
+              type: object
+      summary: 人气推荐
+      tags:
+      - 首页
+  /home/new:
+    get:
+      parameters:
+      - description: 数量，默认 4，上限 30
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.GoodsItemVO'
+                  type: array
+              type: object
+      summary: 新鲜好物
+      tags:
+      - 首页
+  /login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 账号密码
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.LoginVO'
+              type: object
+      summary: 账号密码登录
+      tags:
+      - 登录
+  /login/code:
+    get:
+      parameters:
+      - description: 手机号
+        in: query
+        name: mobile
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Body'
+      summary: 发送短信验证码
+      tags:
+      - 登录
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 手机号与验证码
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.CodeLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.LoginVO'
+              type: object
+      summary: 验证码登录
+      tags:
+      - 登录
+  /member/address:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.AddressVO'
+                  type: array
+              type: object
+      summary: 地址列表
+      tags:
+      - 收货地址
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 地址信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.AddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+      summary: 新增地址
+      tags:
+      - 收货地址
+  /member/address/{id}:
+    delete:
+      parameters:
+      - description: 地址 id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+      summary: 删除地址
+      tags:
+      - 收货地址
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 地址 id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 地址信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.AddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+      summary: 修改地址
+      tags:
+      - 收货地址
+  /member/cart:
+    delete:
+      consumes:
+      - application/json
+      parameters:
+      - description: skuId 集合
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.DeleteCartRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Body'
+      summary: 删除购物车商品
+      tags:
+      - 购物车
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  items:
+                    $ref: '#/definitions/vo.CartItemVO'
+                  type: array
+              type: object
+      summary: 购物车列表
+      tags:
+      - 购物车
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: skuId 与数量
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.AddCartRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.CartItemVO'
+              type: object
+      summary: 加入购物车
+      tags:
+      - 购物车
+  /member/cart/{id}:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: skuId
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 选中状态或数量
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdateCartRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.CartItemVO'
+              type: object
+      summary: 修改购物车商品
+      tags:
+      - 购物车
+  /member/cart/merge:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 本地购物车条目
+        in: body
+        name: body
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/request.MergeItem'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Body'
+      summary: 合并本地购物车
+      tags:
+      - 购物车
+  /member/cart/selected:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 选中状态与 skuId 集合
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.SelectedRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Body'
+      summary: 全选/取消全选
+      tags:
+      - 购物车
+  /member/order:
+    get:
+      parameters:
+      - description: unpay/deliver/receive/comment/complete/cancel 或 1~6
+        in: query
+        name: orderState
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页条数
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.OrderPageVO'
+              type: object
+      summary: 订单列表
+      tags:
+      - 订单
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 下单参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.SubmitOrderRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.OrderVO'
+              type: object
+      summary: 提交订单
+      tags:
+      - 订单
+  /member/order/{id}:
+    get:
+      parameters:
+      - description: 订单 id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.OrderVO'
+              type: object
+      summary: 订单详情
+      tags:
+      - 订单
+  /member/order/pre:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Body'
+            - properties:
+                result:
+                  $ref: '#/definitions/vo.PreOrderVO'
+              type: object
+      summary: 结算页预览
+      tags:
+      - 订单
+  /pay/aliPay:
+    get:
+      description: 返回 HTML 页面，不是 JSON
+      parameters:
+      - description: 订单 id
+        in: query
+        name: orderId
+        required: true
+        type: string
+      - description: 支付完成后跳转地址
+        in: query
+        name: redirect
+        type: string
+      produces:
+      - text/html
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: 收银台页面
+      tags:
+      - 支付
+  /pay/aliPay/confirm:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      description: 有 redirect 时 302 跳转，否则返回 JSON
+      parameters:
+      - description: 订单 id
+        in: formData
+        name: orderId
+        required: true
+        type: string
+      - description: 回调地址
+        in: formData
+        name: redirect
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 支付确认
+      tags:
+      - 支付
+schemes:
+- http
+swagger: "2.0"
