@@ -3,7 +3,6 @@
 import LayoutHeaderUl from './LayoutHeaderUl.vue'
 import HeaderCart from './HeaderCart.vue'
 
-
 </script>
 
 <template>
