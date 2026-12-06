@@ -38,6 +38,7 @@ import HeaderCart from './HeaderCart.vue'
     .left-area {
         display: flex;
         gap: 10px;
+        align-items: center;
         .logo {
             width: 200px;
 
