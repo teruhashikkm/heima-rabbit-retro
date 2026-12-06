@@ -1,7 +1,10 @@
-import http from '@/infra/http'
+import { request } from '@/infra/http'
+import type { ApiQuery } from '@/types/schema'
 
-export function getCategoryAPI () {
-  return http({
-    url: 'home/category/head'
+export function getHotGoods(
+  params: ApiQuery<'/goods/hot', 'get'>
+) {
+  return request('/goods/hot', 'get', {
+    params,
   })
 }
