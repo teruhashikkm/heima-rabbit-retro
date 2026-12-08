@@ -19,16 +19,16 @@ importers:
         version: 18.0.10
       element-plus:
         specifier: ^2.14.8
-        version: 2.14.8(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+        version: 2.14.8(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       pinia:
         specifier: ^4.0.3
-        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       vue:
         specifier: ^3.5.42
-        version: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+        version: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       vue-router:
         specifier: ^5.3.1
-        version: 5.5.1(@vue/compiler-sfc@3.5.46)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)))(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+        version: 5.5.1(@vue/compiler-sfc@3.5.46)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)))(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
     devDependencies:
       '@tsconfig/node24':
         specifier: ^24.0.5
@@ -38,31 +38,34 @@ importers:
         version: 24.19.2
       '@vitejs/plugin-vue':
         specifier: ^6.0.8
-        version: 6.0.11(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+        version: 6.0.11(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       '@vue/tsconfig':
         specifier: ^0.9.1
-        version: 0.9.1(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+        version: 0.9.1(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
+      '@vueuse/core':
+        specifier: ^15.1.0
+        version: 15.1.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       npm-run-all2:
         specifier: ^9.0.3
         version: 9.1.0
       openapi-typescript:
         specifier: ^7.13.0
-        version: 7.13.0(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+        version: 7.13.0(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       sass:
         specifier: ^1.108.2
         version: 1.108.2
       typescript:
         specifier: npm:typescript-native-bridge@latest
-        version: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+        version: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
       vite:
         specifier: ^8.2.2
         version: 8.3.8(@types/node@24.19.2)(sass@1.108.2)
       vite-plugin-vue-devtools:
         specifier: ^8.2.1
-        version: 8.2.1(supports-color@10.2.2)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+        version: 8.2.1(supports-color@10.2.2)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       vue-tsc:
         specifier: ^3.3.11
-        version: 3.3.14(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+        version: 3.3.14(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
 packages:
 
@@ -499,38 +502,36 @@ packages:
   '@types/web-bluetooth@0.0.21':
     resolution: {integrity: sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==}
 
-  '@typescript-native-bridge/darwin-arm64@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-7n+43P10h8ntUs/pECVLJGp44f40LNs4PSB07+iortWFgxJ+ZO/hQ6VGplXiaMAPa84GGv/CZVpUoDvFm/fzbQ==}
+  '@types/web-bluetooth@0.0.22':
+    resolution: {integrity: sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw==}
+
+  '@typescript-native-bridge/darwin-arm64@6.0.3-bridge.23.tsgo.7.0.2':
+    resolution: {integrity: sha512-pmYRq7oQ4NY2yQ7tNViQ+Ke74mwFfrNW62BULpveCT9eFea+hrQcpPjUsrNyG1OGVligwxEAG/x339wTHblcUw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript-native-bridge/darwin-x64@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-d5fPtDn/x3EAsi+5x6HyOvnvpDrHFd5Z0IPjtEBSgYvs3R+4cFpSaZN4G61Znp/UKm72pqTn7P73YYbWStuY3g==}
-    cpu: [x64]
-    os: [darwin]
-
-  '@typescript-native-bridge/linux-arm64@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-UYek0GHh+7yYmnYf3bnGbafRHvYtxeCvvble1AH0X40jMO6q/3vbJW8ZCgXRKOrwIEqkXBxgvGsZ9lvm9CvUtw==}
+  '@typescript-native-bridge/linux-arm64@6.0.3-bridge.23.tsgo.7.0.2':
+    resolution: {integrity: sha512-jMkYNFHLeuO66dp4u0ZESeQDdvF+cfvitQdM9bW9+tE74GGASB6j3Mwwvc+BZEbe7x3gRfFBBMTCafMi6kJABQ==}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript-native-bridge/linux-arm@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-lvoszlj0D+6oX0ffh0WLCF5GIL7YhXxva+oqRf8gjcuuHg2EVfBW/vcYJieDquqQDUs2JmOJIJQQiHdMbrE/HA==}
+  '@typescript-native-bridge/linux-arm@6.0.3-bridge.23.tsgo.7.0.2':
+    resolution: {integrity: sha512-LceKUS4bfpbw4/mdyikt2W74J6H5CpXO7CW40NMVBl1umLFCA2E4F0rKSLoJVZp7KwAEkjQ+nzv3K5oCzeIMbA==}
     cpu: [arm]
     os: [linux]
 
-  '@typescript-native-bridge/linux-x64@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-Z++EVIX9KyBlUi73j/yRPN1F7GV7L43p2/le2/dZeAARen6rCd3Qy3r1wXXrrhpMJPS77nx2z8BLLoFxTmJgNg==}
+  '@typescript-native-bridge/linux-x64@6.0.3-bridge.23.tsgo.7.0.2':
+    resolution: {integrity: sha512-c+/BQdjx3LtBk5mmWgPsJNfxk8fiMOIdpxMkvBHP3AoQgAMEjNc0P/YaEAeW0XDVmOu3TucHrDJAj2gUrqgHOw==}
     cpu: [x64]
     os: [linux]
 
-  '@typescript-native-bridge/win32-arm64@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-XOldGs7m6WM+mQ2qaigIoD3SQUmG3o/fiJ4H6GGF+AUlG15Xmak0ME/ox8Sil6j6dPg5HKwcvvkxZ9M+Vyg6Ag==}
+  '@typescript-native-bridge/win32-arm64@6.0.3-bridge.23.tsgo.7.0.2':
+    resolution: {integrity: sha512-HjemxES84e98c6k/dEtaG1Yxj1BhvosmAWQz6E+uyHxrCuNDZzLr3Lo8THsZXX+vHylTe004Ij7qt0ogcDhFMQ==}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript-native-bridge/win32-x64@6.0.3-bridge.20.tsgo.7.0.2':
-    resolution: {integrity: sha512-HKuoznsvUqWgGAhxpZPO55LACyTsrvvWbrTWDFvdX/aY7oEoLIDKSvb/COHD2E6k5W1rPPpy818siw/bmm6zdA==}
+  '@typescript-native-bridge/win32-x64@6.0.3-bridge.23.tsgo.7.0.2':
+    resolution: {integrity: sha512-nJA1jviOyUk05IZYKav62wURKUXOWd241DJ9OF2KZZS5ZVj0YOWwF2NULO8HFkVT0N2TTHQHlewbjXCa0NfuGA==}
     cpu: [x64]
     os: [win32]
 
@@ -649,12 +650,28 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
+  '@vueuse/core@15.1.0':
+    resolution: {integrity: sha512-OuZ5ecLw/sikX0HFjlJM/p/PkfL0567Ntfov9G0jYlw92QqZpPVikZOoB1Mpe4unZ+7E/QQ+uFpEgAjj2FYRbw==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@vueuse/metadata@15.0.0':
     resolution: {integrity: sha512-sfWE5LADAKJ0KnjtGliMdSN8Ij/L7uP6rXIZlgPloAI4zvvefbw6H5Lt7KJA6RqQOYgVqWF5Guj50HHMIzygBg==}
     engines: {node: '>=22'}
 
+  '@vueuse/metadata@15.1.0':
+    resolution: {integrity: sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA==}
+    engines: {node: '>=22'}
+
   '@vueuse/shared@15.0.0':
     resolution: {integrity: sha512-vbNXhGrbV53xPOMSyOzMHQRvhMgZf7oNDw2RChUetVxwTIEkInQ1joZ9JbT0G3z2n2AJNjvmCWeM9ySYrnvogA==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@vueuse/shared@15.1.0':
+    resolution: {integrity: sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ==}
     engines: {node: '>=22'}
     peerDependencies:
       vue: ^3.5.0
@@ -1329,8 +1346,8 @@ packages:
     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
     engines: {node: '>=16'}
 
-  typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2:
-    resolution: {integrity: sha512-U2Aa9ZGwCp4+ryx1EnR2lHrNMGQoPv66IUlBZnGwokIe0GAjyKt76AFZpIk1y9sObDbsC7K5dvz2ryHcjSyoBQ==}
+  typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2:
+    resolution: {integrity: sha512-xd7YbXtl9CT3OlEUJHjcnuVIwEIRmEMRRek0prB5X26u/dbwM2DPOZ6dRq2vFp+lYmeBZfNm0s9UlVq5tYs5Dw==}
     engines: {node: '>=20.19'}
     hasBin: true
 
@@ -1751,9 +1768,9 @@ snapshots:
 
   '@ctrl/tinycolor@4.3.2': {}
 
-  '@element-plus/icons-vue@2.3.2(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@element-plus/icons-vue@2.3.2(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     dependencies:
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
   '@emnapi/core@2.0.0-beta.2':
     dependencies:
@@ -1969,58 +1986,57 @@ snapshots:
 
   '@types/web-bluetooth@0.0.21': {}
 
-  '@typescript-native-bridge/darwin-arm64@6.0.3-bridge.20.tsgo.7.0.2':
+  '@types/web-bluetooth@0.0.22': {}
+
+  '@typescript-native-bridge/darwin-arm64@6.0.3-bridge.23.tsgo.7.0.2':
     optional: true
 
-  '@typescript-native-bridge/darwin-x64@6.0.3-bridge.20.tsgo.7.0.2':
+  '@typescript-native-bridge/linux-arm64@6.0.3-bridge.23.tsgo.7.0.2':
     optional: true
 
-  '@typescript-native-bridge/linux-arm64@6.0.3-bridge.20.tsgo.7.0.2':
+  '@typescript-native-bridge/linux-arm@6.0.3-bridge.23.tsgo.7.0.2':
     optional: true
 
-  '@typescript-native-bridge/linux-arm@6.0.3-bridge.20.tsgo.7.0.2':
+  '@typescript-native-bridge/linux-x64@6.0.3-bridge.23.tsgo.7.0.2':
     optional: true
 
-  '@typescript-native-bridge/linux-x64@6.0.3-bridge.20.tsgo.7.0.2':
+  '@typescript-native-bridge/win32-arm64@6.0.3-bridge.23.tsgo.7.0.2':
     optional: true
 
-  '@typescript-native-bridge/win32-arm64@6.0.3-bridge.20.tsgo.7.0.2':
+  '@typescript-native-bridge/win32-x64@6.0.3-bridge.23.tsgo.7.0.2':
     optional: true
 
-  '@typescript-native-bridge/win32-x64@6.0.3-bridge.20.tsgo.7.0.2':
-    optional: true
-
-  '@vitejs/plugin-vue@6.0.11(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@vitejs/plugin-vue@6.0.11(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
   '@volar/language-core@2.4.30':
     dependencies:
       '@volar/source-map': 2.4.30
 
-  '@volar/language-service@2.4.30(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)':
+  '@volar/language-service@2.4.30(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)':
     dependencies:
       '@volar/language-core': 2.4.30
       vscode-languageserver-protocol: 3.18.6
       vscode-languageserver-textdocument: 1.0.16
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
 
   '@volar/source-map@2.4.30': {}
 
-  '@volar/typescript@2.4.30(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)':
+  '@volar/typescript@2.4.30(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)':
     dependencies:
       '@volar/language-core': 2.4.30
-      '@volar/language-service': 2.4.30(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      '@volar/language-service': 2.4.30(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       path-browserify: 1.0.1
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
 
-  '@vue-macros/common@3.1.4(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@vue-macros/common@3.1.4(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     dependencies:
       '@vue/compiler-sfc': 3.5.46
       ast-kit: 2.2.0
@@ -2028,7 +2044,7 @@ snapshots:
       magic-string-ast: 1.0.3
       unplugin-utils: 0.3.2
     optionalDependencies:
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
   '@vue/babel-helper-vue-transform-on@1.5.0': {}
 
@@ -2093,11 +2109,11 @@ snapshots:
     dependencies:
       '@vue/devtools-kit': 8.2.1
 
-  '@vue/devtools-core@8.2.1(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@vue/devtools-core@8.2.1(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     dependencies:
       '@vue/devtools-kit': 8.2.1
       '@vue/devtools-shared': 8.2.1
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
   '@vue/devtools-kit@8.2.1':
     dependencies:
@@ -2142,23 +2158,36 @@ snapshots:
 
   '@vue/shared@3.5.46': {}
 
-  '@vue/tsconfig@0.9.1(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@vue/tsconfig@0.9.1(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     optionalDependencies:
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
-  '@vueuse/core@15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@vueuse/core@15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     dependencies:
       '@types/web-bluetooth': 0.0.21
       '@vueuse/metadata': 15.0.0
-      '@vueuse/shared': 15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      '@vueuse/shared': 15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
+
+  '@vueuse/core@15.1.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
+    dependencies:
+      '@types/web-bluetooth': 0.0.22
+      '@vueuse/metadata': 15.1.0
+      '@vueuse/shared': 15.1.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
   '@vueuse/metadata@15.0.0': {}
 
-  '@vueuse/shared@15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))':
+  '@vueuse/metadata@15.1.0': {}
+
+  '@vueuse/shared@15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
     dependencies:
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
+
+  '@vueuse/shared@15.1.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))':
+    dependencies:
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
 
   acorn@8.19.0: {}
 
@@ -2303,15 +2332,15 @@ snapshots:
 
   electron-to-chromium@1.5.492: {}
 
-  element-plus@2.14.8(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)):
+  element-plus@2.14.8(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)):
     dependencies:
       '@ctrl/tinycolor': 4.3.2
-      '@element-plus/icons-vue': 2.3.2(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+      '@element-plus/icons-vue': 2.3.2(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       '@floating-ui/dom': 1.8.0
       '@popperjs/core': '@sxzz/popperjs-es@2.11.8'
       '@types/lodash': 4.17.27
       '@types/lodash-es': 4.17.12
-      '@vueuse/core': 15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+      '@vueuse/core': 15.0.0(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       async-validator: 4.2.5
       dayjs: 1.11.23
       lodash: 4.18.1
@@ -2319,7 +2348,7 @@ snapshots:
       lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)
       memoize-one: 6.0.0
       normalize-wheel-es: 1.2.0
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       vue-component-type-helpers: 3.3.14
 
   entities@7.0.1: {}
@@ -2618,14 +2647,14 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.1
 
-  openapi-typescript@7.13.0(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2):
+  openapi-typescript@7.13.0(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2):
     dependencies:
       '@redocly/openapi-core': 1.34.24(supports-color@10.2.2)
       ansi-colors: 4.1.3
       change-case: 5.4.4
       parse-json: 8.3.0
       supports-color: 10.2.2
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
       yargs-parser: 21.1.1
 
   parse-json@8.3.0:
@@ -2648,13 +2677,13 @@ snapshots:
 
   pidtree@1.0.0: {}
 
-  pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)):
+  pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)):
     dependencies:
       '@vue/devtools-api': 8.2.1
       nostics: 1.4.0
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
     optionalDependencies:
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
 
   pkg-types@1.3.1:
     dependencies:
@@ -2759,15 +2788,14 @@ snapshots:
 
   type-fest@4.41.0: {}
 
-  typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2:
+  typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2:
     optionalDependencies:
-      '@typescript-native-bridge/darwin-arm64': 6.0.3-bridge.20.tsgo.7.0.2
-      '@typescript-native-bridge/darwin-x64': 6.0.3-bridge.20.tsgo.7.0.2
-      '@typescript-native-bridge/linux-arm': 6.0.3-bridge.20.tsgo.7.0.2
-      '@typescript-native-bridge/linux-arm64': 6.0.3-bridge.20.tsgo.7.0.2
-      '@typescript-native-bridge/linux-x64': 6.0.3-bridge.20.tsgo.7.0.2
-      '@typescript-native-bridge/win32-arm64': 6.0.3-bridge.20.tsgo.7.0.2
-      '@typescript-native-bridge/win32-x64': 6.0.3-bridge.20.tsgo.7.0.2
+      '@typescript-native-bridge/darwin-arm64': 6.0.3-bridge.23.tsgo.7.0.2
+      '@typescript-native-bridge/linux-arm': 6.0.3-bridge.23.tsgo.7.0.2
+      '@typescript-native-bridge/linux-arm64': 6.0.3-bridge.23.tsgo.7.0.2
+      '@typescript-native-bridge/linux-x64': 6.0.3-bridge.23.tsgo.7.0.2
+      '@typescript-native-bridge/win32-arm64': 6.0.3-bridge.23.tsgo.7.0.2
+      '@typescript-native-bridge/win32-x64': 6.0.3-bridge.23.tsgo.7.0.2
 
   ufo@1.6.4: {}
 
@@ -2819,16 +2847,16 @@ snapshots:
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)
       vite-dev-rpc: 2.0.0(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))
 
-  vite-plugin-vue-devtools@8.2.1(supports-color@10.2.2)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)):
+  vite-plugin-vue-devtools@8.2.1(supports-color@10.2.2)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)):
     dependencies:
-      '@vue/devtools-core': 8.2.1(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+      '@vue/devtools-core': 8.2.1(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       '@vue/devtools-kit': 8.2.1
       '@vue/devtools-shared': 8.2.1
       sirv: 3.0.2
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)
       vite-plugin-inspect: 11.4.1(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))
       vite-plugin-vue-inspector: 6.0.0(supports-color@10.2.2)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
     transitivePeerDependencies:
       - '@nuxt/kit'
       - supports-color
@@ -2875,9 +2903,9 @@ snapshots:
 
   vue-component-type-helpers@3.3.14: {}
 
-  vue-router@5.5.1(@vue/compiler-sfc@3.5.46)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)))(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)):
+  vue-router@5.5.1(@vue/compiler-sfc@3.5.46)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)))(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)):
     dependencies:
-      '@vue-macros/common': 3.1.4(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+      '@vue-macros/common': 3.1.4(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       '@vue/devtools-api': 8.2.1
       ast-walker-scope: 0.10.0
       chokidar: 6.0.0
@@ -2893,10 +2921,10 @@ snapshots:
       tinyglobby: 0.2.17
       unplugin: 3.7.0(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2))
       unplugin-utils: 0.3.2
-      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.46
-      pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2))
+      pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -2909,13 +2937,13 @@ snapshots:
       - unloader
       - webpack
 
-  vue-tsc@3.3.14(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2):
+  vue-tsc@3.3.14(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2):
     dependencies:
-      '@volar/typescript': 2.4.30(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2)
+      '@volar/typescript': 2.4.30(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       '@vue/language-core': 3.3.14
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
 
-  vue@3.5.46(typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2):
+  vue@3.5.46(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2):
     dependencies:
       '@vue/compiler-dom': 3.5.46
       '@vue/compiler-sfc': 3.5.46
@@ -2923,7 +2951,7 @@ snapshots:
       '@vue/server-renderer': 3.5.46
       '@vue/shared': 3.5.46
     optionalDependencies:
-      typescript: typescript-native-bridge@6.0.3-bridge.20.tsgo.7.0.2
+      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
 
   webpack-virtual-modules@0.6.2: {}
 
