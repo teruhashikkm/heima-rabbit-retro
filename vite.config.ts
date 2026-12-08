@@ -27,8 +27,12 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': { target: 'http://127.0.0.1:9999' , changeOrigin: true }
+      '/api': { target: 'http://127.0.0.1:9999' , changeOrigin: true },
       // '/api': { target: 'http://pcapi-xiaotuxian-front-devtest.itheima.net' , changeOrigin: true }
+      '/images': {
+        target: 'http://127.0.0.1:9999',
+        changeOrigin: true,
+      },
     }
   }
 })
