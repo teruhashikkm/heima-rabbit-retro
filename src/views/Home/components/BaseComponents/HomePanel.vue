@@ -33,7 +33,6 @@ const props = defineProps<{
     padding: 40px 0;
     display: flex;
     align-items: flex-end;
-    padding: 6px;
 
     h3 {
         display: flex;
