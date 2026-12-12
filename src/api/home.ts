@@ -18,3 +18,12 @@ export function getBanner(
 export function findNew() {
   return request('/home/new', 'get');
 }
+
+/**
+ * @description: 获取人气推荐
+ * @param {*}
+ * @return {*}
+ */
+export function getHot() {
+  return request('/home/hot', 'get');
+}
