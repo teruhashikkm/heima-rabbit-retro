@@ -45,15 +45,19 @@ const categoryStore = useCategoryStore()
 
   .menu {
     li {
-        display: flex;
-        gap: 10px;
-        align-items: baseline;
-        padding: 0px 40px;
-        height: 55px;
-        line-height: 55px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding: 0 40px;
+      height: 55px;
+      line-height: 55px;
 
       &:hover {
         background: $xtxColor;
+
+        .layer {
+          display: block;
+        }
       }
 
       a {
@@ -88,32 +92,26 @@ const categoryStore = useCategoryStore()
         ul {
           display: flex;
           flex-wrap: wrap;
-            padding: 15px 0;
-            gap: 10px;
-            
+          gap: 10px;
+          padding: 15px 0;
+
           li {
             width: 310px;
             height: 120px;
-            
             border: 1px solid #eee;
             border-radius: 4px;
             background: #fff;
-            &:hover {
-                background: #e3f9f4;
-            }
 
-            &:nth-child(3n) {
-              margin-right: 0;
+            &:hover {
+              background: #e3f9f4;
             }
 
             a {
               display: flex;
+              align-items: center;
               width: 100%;
               height: 100%;
-              align-items: center;
               padding: 10px;
-
-              
 
               img {
                 width: 95px;
@@ -145,13 +143,6 @@ const categoryStore = useCategoryStore()
               }
             }
           }
-        }
-      }
-
-      // 关键样式  hover状态下的layer盒子变成block
-      &:hover {
-        .layer {
-          display: block;
         }
       }
     }
