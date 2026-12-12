@@ -27,3 +27,12 @@ export function findNew() {
 export function getHot() {
   return request('/home/hot', 'get');
 }
+
+/**
+ * @description: 获取获取所有商品模块
+ * @param {*}
+ * @return {*}
+ */
+export function getGoods() {
+  return request('/home/goods', 'get');
+}

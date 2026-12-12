@@ -9,11 +9,22 @@ import HomeProduct from './components/HomeProduct.vue'
 </script>
 
 <template>
-  <div class="container">
-    <HomeCategory />
-    <HomeBanner />
+  <div class="main-container">
+    <div class="container">
+      <HomeCategory />
+      <HomeBanner />
+    </div>
+    <HomeNew />
+    <HomeHot />
+    <HomeProduct />
   </div>
-  <HomeNew />
-  <HomeHot />
-  <HomeProduct />
 </template>
+
+<style scoped lang="scss">
+.main-container {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0px;
+  gap: 10px;
+}
+</style>
