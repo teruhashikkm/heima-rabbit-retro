@@ -9,3 +9,12 @@ export function getBanner(
     params
   })
 }
+
+/**
+ * @description: 获取新鲜好物
+ * @param {*}
+ * @return {*}
+ */
+export function findNew() {
+  return request('/home/new', 'get');
+}
