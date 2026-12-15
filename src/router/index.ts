@@ -13,11 +13,13 @@ const router = createRouter({
       children: [
         {
           path: '',
-          component: Home
+          component: Home,
+          meta: { title: '首页' }
         },
         {
           path: 'category/:id',
-          component: Category
+          component: Category,
+          meta: { title: '分类' }
         }
       ]
     },
