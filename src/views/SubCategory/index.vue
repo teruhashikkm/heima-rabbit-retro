@@ -1,7 +1,6 @@
-
 <script setup lang="ts">
 import { getCategoryFilter, getSubCategory } from '@/api/category';
-import {onMounted, ref} from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router';
 import GoodsItem from '@/component/GoodsItem.vue'
 
@@ -35,33 +34,54 @@ const reqData = ref<SubCategoryReq>({
   sortField: 'publishTime',
 });
 
+// loading: 请求中；finished: 已到最后一页；disabled: 滚动加载开关
+const loading = ref(false);
+const finished = ref(false);
+const disabled = computed(() => loading.value || finished.value);
+
+// 请求代次：切 tab 后旧请求晚回来会因代次对不上被丢弃
+let seq = 0;
+
 async function getGoodList(){
-  const res = await getSubCategory(reqData.value);
-  console.log(res);
-  goodList.value = res.items ?? [];
+  const mySeq = ++seq;
+  loading.value = true;
+  try {
+    const res = await getSubCategory(reqData.value);
+    if (mySeq !== seq) return;
+    console.log(res);
+    goodList.value = res.items ?? [];
+  } finally {
+    if (mySeq === seq) loading.value = false;
+  }
 }
 
 // tab切换回调
 function tabChange() {
   console.log('tab切换了', reqData.value.sortField);
   reqData.value.page = 1;
+  finished.value = false;
+  goodList.value = [];
   getGoodList();
 }
 
-// 加载更多, 遇到最后一页是空数组的话停止加载.
-const disabled = ref(false);
-
 async function load(){
-  console.log('加载更多数据咯');
-  // 获取下一页的数据
-  reqData.value.page++;
-  const res = await getSubCategory(reqData.value);
-  if(!goodList.value || !res.items) return;
-
-  goodList.value = [...goodList.value, ...res.items];
-  // 加载完毕 停止监听
-  if (res.items.length === 0) {
-    disabled.value = true;
+  if (disabled.value) return;
+  const mySeq = ++seq;
+  loading.value = true;
+  try {
+    console.log('加载更多数据咯');
+    // 获取下一页的数据
+    const nextPage = reqData.value.page + 1;
+    const res = await getSubCategory({ ...reqData.value, page: nextPage });
+    if (mySeq !== seq) return;
+    if(!goodList.value || !res.items) return;
+    // 请求成功后才推进 page
+    reqData.value.page = nextPage;
+    goodList.value = [...goodList.value, ...res.items];
+    // 加载完毕 停止监听
+    if (res.items.length === 0) finished.value = true;
+  } finally {
+    if (mySeq === seq) loading.value = false;
   }
 }
 
