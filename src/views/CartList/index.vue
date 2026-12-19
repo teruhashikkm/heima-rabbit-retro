@@ -23,7 +23,7 @@ function changeCount(item: CartItem, count: number | undefined) {
 
 <template>
   <div class="xtx-cart-page">
-    <div class="container m-top-20">
+    <div class="container">
       <div class="cart">
         <el-table :data="cartStore.cartList" row-key="skuId" style="width: 100%">
           <el-table-column width="120">
@@ -82,7 +82,7 @@ function changeCount(item: CartItem, count: number | undefined) {
                   @confirm="delCart(row)"
                 >
                   <template #reference>
-                    <a href="javascript:;">删除</a>
+                    <el-button link class="delete-btn">删除</el-button>
                   </template>
                 </el-popconfirm>
               </p>
@@ -114,127 +114,107 @@ function changeCount(item: CartItem, count: number | undefined) {
 
 <style scoped lang="scss">
 .xtx-cart-page {
-  margin-top: 20px;
+  .container {
+    display:flex;
+    flex-direction: column;
+    gap: 20px;
+  
 
-  .cart {
-    background: #fff;
-    color: #666;
-
-    :deep(.el-table) {
-      --el-table-border-color: #f5f5f5;
-      --el-table-header-bg-color: #fff;
-      --el-table-header-text-color: #666;
-      --el-table-text-color: #666;
-      --el-table-row-hover-bg-color: #fff;
-      font-size: 14px;
-
-      th.el-table__cell {
-        font-size: 16px;
-        font-weight: normal;
-        line-height: 50px;
-        padding: 10px 0;
-      }
-
-      td.el-table__cell {
-        line-height: 24px;
-        padding: 10px 0;
-      }
-
-      .cell {
-        padding: 0 10px;
-      }
-
-      th.el-table__cell:first-child .cell,
-      td.el-table__cell:first-child .cell {
-        padding-left: 30px;
-      }
+    .cart {
+      background: #fff;
+      color: #666;
     }
 
-    :deep(.el-table__inner-wrapper::before) {
-      display: none;
-    }
-  }
-
-  .cart-none {
-    text-align: center;
-    padding: 120px 0;
-    background: #fff;
-
-    p {
-      color: #999;
-      padding: 20px 0;
-    }
-  }
-
-  .red {
-    color: $priceColor;
-  }
-
-  .green {
-    color: $xtxColor;
-  }
-
-  .f16 {
-    font-size: 16px;
-  }
-
-  .goods {
-    display: flex;
-    align-items: center;
-
-    img {
-      width: 100px;
-      height: 100px;
+    .delete-btn {
+      height: auto;
+      padding: 0;
+      font-size: inherit;
+      font-weight: normal;
+      vertical-align: baseline;
+      --el-button-text-color: #333;
+      --el-button-hover-link-text-color: #333;
     }
 
-    >div {
-      width: 280px;
-      font-size: 16px;
-      padding-left: 10px;
+    .cart-none {
+      text-align: center;
+      padding: 120px 0;
+      background: #fff;
 
-      .name {
-        margin-bottom: 4px;
-      }
-
-      .attr {
-        font-size: 14px;
+      p {
         color: #999;
-      }
-    }
-  }
-
-  .action {
-    display: flex;
-    background: #fff;
-    margin-top: 20px;
-    height: 80px;
-    align-items: center;
-    font-size: 16px;
-    justify-content: space-between;
-    padding: 0 30px;
-
-    .xtx-checkbox {
-      color: #999;
-    }
-
-    .batch {
-      a {
-        margin-left: 20px;
+        padding: 20px 0;
       }
     }
 
     .red {
-      font-size: 18px;
-      margin-right: 20px;
-      font-weight: bold;
+      color: $priceColor;
     }
-  }
 
-  .tit {
-    color: #666;
-    font-size: 16px;
-    font-weight: normal;
-    line-height: 50px;
+    .green {
+      color: $xtxColor;
+    }
+
+    .f16 {
+      font-size: 16px;
+    }
+
+    .goods {
+      display: flex;
+      align-items: center;
+
+      img {
+        width: 100px;
+        height: 100px;
+      }
+
+      >div {
+        width: 280px;
+        font-size: 16px;
+        padding-left: 10px;
+
+        .name {
+          margin-bottom: 4px;
+        }
+
+        .attr {
+          font-size: 14px;
+          color: #999;
+        }
+      }
+    }
+
+    .action {
+      display: flex;
+      background: #fff;
+      height: 80px;
+      align-items: center;
+      font-size: 16px;
+      justify-content: space-between;
+      padding: 0 30px;
+
+      .xtx-checkbox {
+        color: #999;
+      }
+
+      .batch {
+        a {
+          margin-left: 20px;
+        }
+      }
+
+      .red {
+        font-size: 18px;
+        margin-right: 20px;
+        font-weight: bold;
+      }
+    }
+
+    .tit {
+      color: #666;
+      font-size: 16px;
+      font-weight: normal;
+      line-height: 50px;
+    }
   }
 }
 </style>

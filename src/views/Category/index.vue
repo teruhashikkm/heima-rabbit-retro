@@ -67,7 +67,6 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 20px;
     .breadcrumb {
         padding: 15px 0px;
     }

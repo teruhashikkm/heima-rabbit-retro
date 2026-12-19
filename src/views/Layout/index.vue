@@ -20,5 +20,9 @@ onMounted(() => categoryStore.getCategory())
 </div>
 </template>
 <style scoped lang="scss">
-
+.layout {
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+}
 </style>
