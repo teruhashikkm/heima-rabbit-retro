@@ -15,12 +15,16 @@ interface SubCategoryReq {
 const categoryData = ref<Awaited<ReturnType<typeof getCategoryFilter>>>();
 const goodList = ref<Awaited<ReturnType<typeof getSubCategory>>['items']>();
 const route = useRoute();
+// 分类数据请求代次：连续切换二级分类时旧的面包屑响应晚回来会被丢弃
+let categorySeq = 0;
 async function getCategoryData(id = route.params.id){
     if(typeof id !== 'string' || id.length === 0) {
         throw new Error();
     }
     reqData.value.categoryId = id;
+    const mySeq = ++categorySeq;
     const res = await getCategoryFilter({id})
+    if (mySeq !== categorySeq) return;
     categoryData.value = res;
 }
 
