@@ -34,6 +34,22 @@ const breadcrumb = computed(() => {
   }
 })
 
+// 规格数据归一化：模板只消费确定类型
+const skuSpecs = computed(() =>
+  (goods.value.specs ?? []).map((spec, si) => ({
+    id: spec.id ?? `spec-${si}`,
+    name: spec.name ?? '',
+    values: (spec.values ?? []).map((val, vi) => {
+      const name = val.name ?? '';
+      return {
+        key: name || `value-${vi}`,
+        name,
+        picture: typeof val.picture === 'string' ? val.picture : '',
+      };
+    }),
+  }))
+);
+
 // 数量
 const count = ref(1)
 
@@ -110,11 +126,11 @@ const count = ref(1)
               </div>
               <!-- 规格选择：for 先写好，选中/禁用逻辑待接 -->
               <div class="goods-sku">
-                <dl v-for="spec in goods.specs ?? []" :key="spec.id ?? spec.name ?? ''">
+                <dl v-for="spec in skuSpecs" :key="spec.id">
                   <dt>{{ spec.name }}</dt>
                   <dd>
-                    <template v-for="val in spec.values ?? []" :key="val.name ?? ''">
-                      <img v-if="val.picture" :src="String(val.picture)" :alt="val.name ?? ''" />
+                    <template v-for="val in spec.values" :key="val.key">
+                      <img v-if="val.picture" :src="val.picture" :alt="val.name" />
                       <span v-else>{{ val.name }}</span>
                     </template>
                   </dd>
