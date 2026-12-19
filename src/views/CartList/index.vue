@@ -17,7 +17,7 @@ function delCart(item: CartItem) {
 
 function changeCount(item: CartItem, count: number | undefined) {
   if (count == null) return
-  item.count = count
+  cartStore.changeCount(item.skuId, count)
 }
 </script>
 

@@ -103,7 +103,7 @@ export async function request<
   const result = response.data.result
 
   if (result == null) {
-    throw new Error('响应缺少 result')
+    return undefined as unknown as ApiResult<P, M>
   }
 
   return result
