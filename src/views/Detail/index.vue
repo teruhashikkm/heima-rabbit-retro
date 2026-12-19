@@ -141,8 +141,10 @@ const count = ref(1)
                 <span class="label">数量</span>
                 <el-input-number v-model="count" :min="1" />
               </div>
-              <!-- 购物车相关先空着 -->
-              <div class="cart-action"></div>
+              <!-- 购物车交互未接入，按钮暂不绑定事件 -->
+              <div class="cart-action">
+                <el-button size="large" type="primary" class="btn">加入购物车</el-button>
+              </div>
             </div>
           </div>
           <div class="goods-footer">
@@ -458,5 +460,9 @@ const count = ref(1)
 
 .bread-container {
   padding: 25px 0;
+}
+
+.btn {
+  margin-top: 20px;
 }
 </style>
