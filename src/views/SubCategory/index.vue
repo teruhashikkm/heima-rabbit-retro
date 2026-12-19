@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getCategoryFilter, getSubCategory } from '@/api/category';
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router';
+import { onBeforeRouteUpdate, useRoute } from 'vue-router';
 import GoodsItem from '@/component/GoodsItem.vue'
 
 interface SubCategoryReq {
@@ -15,8 +15,7 @@ interface SubCategoryReq {
 const categoryData = ref<Awaited<ReturnType<typeof getCategoryFilter>>>();
 const goodList = ref<Awaited<ReturnType<typeof getSubCategory>>['items']>();
 const route = useRoute();
-async function getCategoryData(){
-    const id = route.params.id;
+async function getCategoryData(id = route.params.id){
     if(typeof id !== 'string' || id.length === 0) {
         throw new Error();
     }
@@ -88,6 +87,14 @@ async function load(){
 onMounted(() => {
     getCategoryData();
     getGoodList();
+})
+
+onBeforeRouteUpdate((to) => {
+  reqData.value.page = 1;
+  goodList.value = [];
+  finished.value = false;
+  getCategoryData(to.params.id);
+  getGoodList();
 })
 
 </script>
