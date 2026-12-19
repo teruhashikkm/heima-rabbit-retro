@@ -54,7 +54,15 @@ http.interceptors.response.use(
 
     return response
   },
-  (error: unknown) => Promise.reject(error)
+  (error: unknown) => {
+    if (axios.isAxiosError(error)) {
+      const data = error.response?.data as ResponseBody | undefined
+      return Promise.reject(
+        new Error(data?.message ?? data?.msg ?? '请求失败')
+      )
+    }
+    return Promise.reject(error)
+  }
 )
 
 // 填充路径参数
