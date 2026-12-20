@@ -87,10 +87,6 @@ const payUrl = `/api/pay/aliPay?orderId=${encodeURIComponent(orderId)}&redirect=
 </template>
 
 <style scoped lang="scss">
-.xtx-pay-page {
-  margin-top: 20px;
-}
-
 .pay-info {
   background: #fff;
   display: flex;

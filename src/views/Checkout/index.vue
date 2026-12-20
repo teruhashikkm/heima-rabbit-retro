@@ -175,8 +175,6 @@ async function handleSubmit() {
 
 <style scoped lang="scss">
 .xtx-pay-checkout-page {
-  margin-top: 20px;
-
   .wrapper {
     background: #fff;
     padding: 0 20px;
