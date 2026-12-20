@@ -2,10 +2,16 @@
 <script setup lang="ts">
 import { getDetail } from '@/api/detail';
 import ImageView from '@/component/ImageView.vue'
+import GoodsSku from './components/GoodsSku.vue'
 import {computed, onMounted, ref} from 'vue'
 import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { useCartStore } from '@/stores/cartStore'
+import type { ApiResult } from '@/types/schema'
 
+type Sku = NonNullable<ApiResult<'/goods', 'get'>['skus']>[number]
 
+const cartStore = useCartStore()
 const goods = ref<Awaited<ReturnType<typeof getDetail>>>({})
 const route = useRoute()
 const id = route.params.id;
@@ -34,24 +40,48 @@ const breadcrumb = computed(() => {
   }
 })
 
-// 规格数据归一化：模板只消费确定类型
-const skuSpecs = computed(() =>
-  (goods.value.specs ?? []).map((spec, si) => ({
-    id: spec.id ?? `spec-${si}`,
-    name: spec.name ?? '',
-    values: (spec.values ?? []).map((val, vi) => {
-      const name = val.name ?? '';
-      return {
-        key: name || `value-${vi}`,
-        name,
-        picture: typeof val.picture === 'string' ? val.picture : '',
-      };
-    }),
-  }))
-);
+// 选中的 sku：未选满规格为 null
+const selectedSku = ref<Sku | null>(null)
+function onSkuChange(sku: Sku | null) {
+  selectedSku.value = sku
+}
+
+// 未选规格时取有库存 sku 的最低价
+const minPriceSku = computed(() => {
+  let min: Sku | null = null
+  for (const sku of goods.value.skus ?? []) {
+    if (!sku.inventory) continue
+    if (min == null || Number(sku.price) < Number(min.price)) min = sku
+  }
+  return min
+})
+
+// 价格跟随选中的 sku；未选时显示最低价
+const displayPrice = computed(() => selectedSku.value?.price ?? minPriceSku.value?.price ?? goods.value.price)
+const displayOldPrice = computed(() => selectedSku.value?.oldPrice ?? minPriceSku.value?.oldPrice ?? goods.value.oldPrice)
 
 // 数量
 const count = ref(1)
+
+async function addCart() {
+  const sku = selectedSku.value
+  if (!sku?.id) {
+    ElMessage.warning('请选择规格')
+    return
+  }
+  await cartStore.addCart({
+    id: goods.value.id ?? '',
+    name: goods.value.name ?? '',
+    picture: goods.value.mainPictures?.[0] ?? '',
+    price: Number(sku.price ?? 0),
+    count: count.value,
+    skuId: sku.id,
+    attrsText: (sku.specs ?? [])
+      .map(spec => `${spec.name}：${spec.valueName}`)
+      .join(' '),
+    selected: true,
+  })
+}
 
 </script>
 
@@ -106,8 +136,8 @@ const count = ref(1)
               <p class="g-name">{{ goods.name }}</p>
               <p class="g-desc">{{ goods.desc }}</p>
               <p class="g-price">
-                <span>{{ goods.oldPrice }}</span>
-                <span>{{ goods.price }}</span>
+                <span>{{ displayPrice }}</span>
+                <span>{{ displayOldPrice }}</span>
               </p>
               <div class="g-service">
                 <dl>
@@ -124,26 +154,15 @@ const count = ref(1)
                   </dd>
                 </dl>
               </div>
-              <!-- 规格选择：for 先写好，选中/禁用逻辑待接 -->
-              <div class="goods-sku">
-                <dl v-for="spec in skuSpecs" :key="spec.id">
-                  <dt>{{ spec.name }}</dt>
-                  <dd>
-                    <template v-for="val in spec.values" :key="val.key">
-                      <img v-if="val.picture" :src="val.picture" :alt="val.name" />
-                      <span v-else>{{ val.name }}</span>
-                    </template>
-                  </dd>
-                </dl>
-              </div>
+              <!-- 规格选择 -->
+              <GoodsSku :goods="goods" @change="onSkuChange" />
               <!-- 数量 -->
               <div class="number-box">
                 <span class="label">数量</span>
                 <el-input-number v-model="count" :min="1" />
               </div>
-              <!-- 购物车交互未接入，按钮暂不绑定事件 -->
               <div class="cart-action">
-                <el-button size="large" type="primary" class="btn">加入购物车</el-button>
+                <el-button size="large" type="primary" class="btn" @click="addCart">加入购物车</el-button>
               </div>
             </div>
           </div>
@@ -402,59 +421,6 @@ const count = ref(1)
 
   >img {
     width: 100%;
-  }
-}
-
-@mixin sku-state-mixin {
-  border: 1px solid #e4e4e4;
-  margin-right: 10px;
-  cursor: pointer;
-
-  &.selected {
-    border-color: $xtxColor;
-  }
-
-  &.disabled {
-    opacity: 0.6;
-    border-style: dashed;
-    cursor: not-allowed;
-  }
-}
-
-.goods-sku {
-  padding-left: 10px;
-  padding-top: 20px;
-
-  dl {
-    display: flex;
-    padding-bottom: 20px;
-    align-items: center;
-
-    dt {
-      width: 50px;
-      color: #999;
-    }
-
-    dd {
-      flex: 1;
-      color: #666;
-
-      >img {
-        width: 50px;
-        height: 50px;
-        margin-bottom: 4px;
-        @include sku-state-mixin;
-      }
-
-      >span {
-        display: inline-block;
-        height: 30px;
-        line-height: 28px;
-        padding: 0 20px;
-        margin-bottom: 4px;
-        @include sku-state-mixin;
-      }
-    }
   }
 }
 
