@@ -13,6 +13,7 @@ import (
 	"flag"
 	"log"
 
+	"vue-rabbit-server/internal/assets"
 	"vue-rabbit-server/internal/dao"
 	"vue-rabbit-server/internal/router"
 )
@@ -21,6 +22,11 @@ func main() {
 	addr := flag.String("addr", ":9999", "监听地址")
 	webDir := flag.String("web", "./web", "前端构建产物目录")
 	flag.Parse()
+
+	// 图片不在 git 里，没下载就直接报错退出
+	if err := assets.VerifyImages(); err != nil {
+		log.Fatal(err)
+	}
 
 	// 内存"数据库"，启动时从 fakedb 拷入初始数据
 	store := dao.NewStore()

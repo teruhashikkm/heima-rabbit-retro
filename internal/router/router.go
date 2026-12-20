@@ -30,8 +30,8 @@ func New(d Deps) *gin.Engine {
 	// 服务端渲染用的 HTML 模板（模拟收银台等），同样打进二进制
 	r.SetHTMLTemplate(template.Must(template.New("").ParseFS(assets.TemplateFS(), "*.html")))
 
-	// 图片走二进制内的 embed FS，同源、无外链
-	images := http.StripPrefix("/images/", http.FileServer(http.FS(assets.FS())))
+	// 图片走本地磁盘目录，由 scripts/fetchassets 下载到 assets.ImagesDir
+	images := http.StripPrefix("/images/", http.FileServer(http.Dir(assets.ImagesDir)))
 	r.GET("/images/*filepath", gin.WrapH(images))
 
 	api := r.Group("/api")

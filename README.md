@@ -4,16 +4,25 @@
 
 ## 启动
 
+图片不进 git，首次运行或换机器后先把图片下下来（需要联网）：
+
+```bash
+go run ./scripts/fetchassets
+```
+
+然后启动服务：
+
 ```bash
 go run .
 ```
 
-打开 <http://localhost:9999> 就是小兔鲜前端。
+打开 <http://localhost:9999> 就是小兔鲜前端。没下图片直接 `go run .` 会启动失败并提示执行上面的命令。
 
 可覆盖的参数：
 
 ```bash
 go run . -addr :8080 -web ./web
+go run ./scripts/fetchassets -out internal/assets/images -force   # 已有文件也重下
 ```
 
 ## 结构
@@ -30,11 +39,20 @@ internal/
   dao/                  数据访问，内存实现
   dao/entity/           表结构
   fakedb/               初始数据（全部写死在 Go 里）
-  assets/images/        商品图与静态图，go:embed 进二进制
-  assets/templates/     服务端渲染模板（模拟收银台），同样 embed
+  assets/               模板内嵌与图片目录校验（assets.go）
+  assets/images/        商品图与静态图，不进 git，由脚本下载
+  assets/templates/     服务端渲染模板（模拟收银台），embed 进二进制
   pkg/                  jwt、resp 等基础设施
+scripts/fetchassets/    图片下载脚本 + manifest.json（552 张图：本地路径 → 源 URL）
 web/                    前端构建产物（不进 git）
 ```
+
+## 图片资源
+
+- 552 张图片（约 43 MB）不在 git 里，清单在 `scripts/fetchassets/manifest.json`，每条记录本地路径、源 URL，`op: stretch` 的表示下完要拉成 480×1220 的楼层海报
+- `go run ./scripts/fetchassets` 并发下载到 `internal/assets/images/`，已存在的文件跳过，失败重试 3 次后以非 0 退出
+- 启动时只检查 `internal/assets/images/` 是否存在且非空，缺图直接报错退出
+- 图片源为小兔鲜/网易严选的公开图片地址，脚本运行时需要能联网；拉不到会报具体哪张失败
 
 ## 数据说明
 

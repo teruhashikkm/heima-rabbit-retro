@@ -4,6 +4,9 @@
 # 前端构建产物，由 vue-rabbit 构建后拷入
 /web/
 
+# 图片资源不进 git，用脚本按清单下载，见 README
+/internal/assets/images/
+
 # Go
 *.exe
 *.exe~
