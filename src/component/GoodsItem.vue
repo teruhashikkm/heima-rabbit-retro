@@ -1,5 +1,6 @@
 <script setup lang="ts">
 interface Goods {
+  id?: string
   name?: string
   desc?: string
   price?: string
@@ -12,7 +13,7 @@ defineProps<{
 
 
 <template>
-  <RouterLink to="/" class="goods-item">
+  <RouterLink :to="`/detail/${goods.id}`" class="goods-item">
     <img v-img-lazy="goods.picture" alt="" />
     <p class="name ellipsis">{{ goods.name }}</p>
     <p class="desc ellipsis">{{ goods.desc }}</p>
