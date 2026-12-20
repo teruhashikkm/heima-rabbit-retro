@@ -6,6 +6,10 @@ import Category from '@/views/Category/index.vue'
 import SubCategory from '@/views/SubCategory/index.vue'
 import Detail from '@/views/Detail/index.vue'
 import CartList from '@/views/CartList/index.vue'
+import Checkout from '@/views/Checkout/index.vue'
+import Pay from '@/views/Pay/index.vue'
+import PayBack from '@/views/Pay/PayBack.vue'
+import { useUserStore } from '@/stores/userStore'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -36,6 +40,21 @@ const router = createRouter({
           path: 'cartlist',
           component: CartList
         },
+        {
+          path: 'checkout',
+          component: Checkout,
+          meta: { requiresAuth: true }
+        },
+        {
+          path: 'pay',
+          component: Pay,
+          meta: { requiresAuth: true }
+        },
+        {
+          path: 'paycallback',
+          component: PayBack,
+          meta: { requiresAuth: true }
+        },
       ]
     },
     {
@@ -48,6 +67,13 @@ const router = createRouter({
     return {
       top: 0
     }
+  }
+})
+
+// 需要登录的页面：未登录跳登录页并带上回跳地址
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !useUserStore().isLogin) {
+    return { path: '/login', query: { redirect: to.fullPath } }
   }
 })
 

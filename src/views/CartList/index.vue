@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import { useCartStore, type CartItem } from '@/stores/cartStore'
 
+const router = useRouter()
 const cartStore = useCartStore()
 
 function singleCheck(item: CartItem, selected: boolean | string | number) {
@@ -104,8 +106,12 @@ function changeCount(item: CartItem, count: number | undefined) {
           <span class="red">¥ {{ cartStore.selectedPrice.toFixed(2) }} </span>
         </div>
         <div class="total">
-          <!-- 结算页尚未实现，暂不绑定跳转 -->
-          <el-button size="large" type="primary">下单结算</el-button>
+          <el-button
+            size="large"
+            type="primary"
+            :disabled="cartStore.selectedCount === 0"
+            @click="router.push('/checkout')"
+          >下单结算</el-button>
         </div>
       </div>
     </div>

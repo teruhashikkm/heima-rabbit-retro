@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/userStore'
 
 const userStore = useUserStore()
 const router = useRouter()
+const route = useRoute()
 
 interface LoginForm {
   account: string
@@ -58,7 +59,10 @@ async function doLogin() {
     return
   }
   ElMessage({ type: 'success', message: '登录成功' })
-  router.replace({ path: '/' })
+  const redirect = route.query.redirect
+  // 只接受站内路径，避免开放重定向
+  const target = typeof redirect === 'string' && redirect.startsWith('/') ? redirect : '/'
+  router.replace(target)
 }
 </script>
 
