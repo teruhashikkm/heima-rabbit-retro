@@ -37,9 +37,17 @@ const skuIndex = computed(() => {
   const index = new Map<string, Sku>()
   for (const sku of props.goods.skus ?? []) {
     if (!sku.inventory) continue
-    // 后端 sku.specs 与商品规格一一对应、顺序一致，直接按顺序取值
-    const values = (sku.specs ?? []).map(spec => spec.valueName ?? '')
-    if (values.length !== names.length) continue
+    // 按商品展示的规格名从 sku.specs 里取值，sku 多出的规格忽略
+    const values = names.map(name => {
+      const spec = sku.specs?.find(item => {
+        return item.name === name
+      })
+      return spec?.valueName ?? ''
+    })
+    // 有任何一个规格取不到值，说明这条 sku 不完整，跳过
+    if (values.some(value => {
+      return !value
+    })) continue
     // 2^n：n 个规格的所有子集数量（含空集），所以 mask 取 1 ~ 该值 - 1 正好是全部非空子集
     const subsetCount = 1 << names.length
     for (let mask = 1; mask < subsetCount; mask++) {
