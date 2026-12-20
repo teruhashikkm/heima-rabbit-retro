@@ -66,6 +66,8 @@ import {ref} from 'vue'
 .app-footer {
     display: flex;
     flex-direction: column;
+    background-color: #f5f5f5;
+    padding-top: 20px;
     .top-area {
         display: flex;
         background-color: #fff;
